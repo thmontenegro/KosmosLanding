@@ -1,3 +1,4 @@
+import kosmosBulletIcon from '../assets/icons/KosmosBullet.svg'
 import '../styles/Precios.css'
 
 export default function Precios() {
@@ -21,9 +22,33 @@ export default function Precios() {
             <div className="precio-includes">
               <p className="precio-includes-title">Incluye:</p>
               <ul className="precio-includes-list">
-                <li>✔ Inventario, ventas y finanzas</li>
-                <li>✔ Asistente inteligente Lyra</li>
-                <li>✔ Análisis en tiempo real</li>
+                <li>
+                  <img
+                    className="precio-bullet-icon"
+                    src={kosmosBulletIcon}
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <span>Inventario, ventas y finanzas</span>
+                </li>
+                <li>
+                  <img
+                    className="precio-bullet-icon"
+                    src={kosmosBulletIcon}
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <span>Asistente inteligente Lyra</span>
+                </li>
+                <li>
+                  <img
+                    className="precio-bullet-icon"
+                    src={kosmosBulletIcon}
+                    alt=""
+                    aria-hidden="true"
+                  />
+                  <span>Análisis en tiempo real</span>
+                </li>
               </ul>
             </div>
             <p className="precio-trial">Prueba Gratis para Nuevos Usuarios</p>

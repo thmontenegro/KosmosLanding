@@ -1,3 +1,11 @@
+import alexaPhoto from '../assets/images/alexa.jpg'
+import cristhianPhoto from '../assets/images/cristhian.png'
+import elisaPhoto from '../assets/images/elisa.png'
+import mariangelesPhoto from '../assets/images/mariangeles.jpg'
+import mitchellPhoto from '../assets/images/mitchell.jpg'
+import thelmaPhoto from '../assets/images/thelma.png'
+import linkedinIcon from '../assets/icons/LinkedinIcon.svg'
+import mailIcon from '../assets/icons/mailIcon.svg'
 import '../styles/Equipo.css'
 
 export default function Equipo() {
@@ -17,38 +25,110 @@ export default function Equipo() {
 
             <div className="equipo-list">
               <article className="equipo-member">
-                <div className="equipo-avatar" aria-hidden="true" />
+                <img
+                  className="equipo-avatar equipo-avatar-photo"
+                  src={thelmaPhoto}
+                  alt="Thelma Montenegro"
+                />
                 <div className="equipo-member-copy">
                   <h4>Thelma Montenegro</h4>
                   <p>Frontend · Diseño Digital &amp; UI · Directora del Proyecto</p>
-                  <a href="#" className="equipo-link">LinkedIn</a>
+                  <div className="equipo-contact-links">
+                    <a
+                      href="https://www.linkedin.com/in/thelma-montenegro-7a4172269/"
+                      className="equipo-link"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span>linkedin.com/in/thelma-montenegro</span>
+                    </a>
+                    <div className="equipo-link equipo-mail-link">
+                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span>thelmaamontenegro@gmail.com</span>
+                    </div>
+                  </div>
                 </div>
               </article>
 
               <article className="equipo-member">
-                <div className="equipo-avatar" aria-hidden="true" />
+                <img
+                  className="equipo-avatar equipo-avatar-photo"
+                  src={alexaPhoto}
+                  alt="Alexa Hawkins"
+                />
                 <div className="equipo-member-copy">
                   <h4>Alexa Hawkins</h4>
                   <p>Backend · Integración de IA · Coordinadora del Proyecto</p>
-                  <a href="#" className="equipo-link">LinkedIn</a>
+                  <div className="equipo-contact-links">
+                    <a
+                      href="https://linkedin.com/in/alexa-hawkins"
+                      className="equipo-link"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span>linkedin.com/in/alexa-hawkins</span>
+                    </a>
+                    <div className="equipo-link equipo-mail-link">
+                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span>halexamarim@gmail.com</span>
+                    </div>
+                  </div>
                 </div>
               </article>
 
               <article className="equipo-member">
-                <div className="equipo-avatar" aria-hidden="true" />
+                <img
+                  className="equipo-avatar equipo-avatar-photo equipo-avatar-photo-cristhian"
+                  src={cristhianPhoto}
+                  alt="Cristhian Medal"
+                />
                 <div className="equipo-member-copy">
                   <h4>Cristhian Medal</h4>
                   <p>Backend · Arquitectura de Sistemas · Diseño de Base de Datos</p>
-                  <a href="#" className="equipo-link">LinkedIn</a>
+                  <div className="equipo-contact-links">
+                    <a
+                      href="https://www.linkedin.com/in/cristhian-medal/"
+                      className="equipo-link"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span>linkedin.com/in/cristhian-medal</span>
+                    </a>
+                    <div className="equipo-link equipo-mail-link">
+                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span>crist.medal@gmail.com</span>
+                    </div>
+                  </div>
                 </div>
               </article>
 
               <article className="equipo-member">
-                <div className="equipo-avatar" aria-hidden="true" />
+                <img
+                  className="equipo-avatar equipo-avatar-photo equipo-avatar-photo-elisa"
+                  src={elisaPhoto}
+                  alt="Elisa Granizo"
+                />
                 <div className="equipo-member-copy">
                   <h4>Elisa Granizo</h4>
                   <p>Frontend · Diseño Digital &amp; UI · Branding</p>
-                  <a href="#" className="equipo-link">LinkedIn</a>
+                  <div className="equipo-contact-links">
+                    <a
+                      href="https://www.linkedin.com/in/elisa-granizo-24480b289/"
+                      className="equipo-link"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span>linkedin.com/in/elisa-granizo</span>
+                    </a>
+                    <div className="equipo-link equipo-mail-link">
+                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span>elisagranizog@gmail.com</span>
+                    </div>
+                  </div>
                 </div>
               </article>
             </div>
@@ -59,20 +139,56 @@ export default function Equipo() {
 
             <div className="equipo-list">
               <article className="equipo-member">
-                <div className="equipo-avatar" aria-hidden="true" />
+                <img
+                  className="equipo-avatar equipo-avatar-photo"
+                  src={mariangelesPhoto}
+                  alt="Mariángeles Pizzi"
+                />
                 <div className="equipo-member-copy">
                   <h4>Mariángeles Pizzi</h4>
                   <p>Planificación Financiera y Operacional</p>
-                  <a href="#" className="equipo-link">LinkedIn</a>
+                  <div className="equipo-contact-links">
+                    <a
+                      href="https://www.linkedin.com/in/mariangelespizzi/"
+                      className="equipo-link"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span>linkedin.com/in/mariangelespizzi</span>
+                    </a>
+                    <div className="equipo-link equipo-mail-link">
+                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span>mariangelespizzi07@gmail.com</span>
+                    </div>
+                  </div>
                 </div>
               </article>
 
               <article className="equipo-member">
-                <div className="equipo-avatar" aria-hidden="true" />
+                <img
+                  className="equipo-avatar equipo-avatar-photo"
+                  src={mitchellPhoto}
+                  alt="Mitchell Pérez"
+                />
                 <div className="equipo-member-copy">
                   <h4>Mitchell Pérez</h4>
                   <p>Estrategia de Marketing y Ventas</p>
-                  <a href="#" className="equipo-link">LinkedIn</a>
+                  <div className="equipo-contact-links">
+                    <a
+                      href="https://www.linkedin.com/in/mitchellph/"
+                      className="equipo-link"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span>linkedin.com/in/mitchellph</span>
+                    </a>
+                    <div className="equipo-link equipo-mail-link">
+                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span>michialex6@gmail.com</span>
+                    </div>
+                  </div>
                 </div>
               </article>
 
@@ -81,7 +197,21 @@ export default function Equipo() {
                 <div className="equipo-member-copy">
                   <h4>Pablo García</h4>
                   <p>Desarrollo Ejecutivo · Gestión del Servicio</p>
-                  <a href="#" className="equipo-link">LinkedIn</a>
+                  <div className="equipo-contact-links">
+                    <a
+                      href="https://www.linkedin.com/in/pablo-garcia/"
+                      className="equipo-link"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span>linkedin.com/in/pablo-garcia</span>
+                    </a>
+                    <div className="equipo-link equipo-mail-link">
+                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span>pablocesargp2005@gmail.com</span>
+                    </div>
+                  </div>
                 </div>
               </article>
             </div>

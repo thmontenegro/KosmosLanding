@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import '../styles/Producto.css'
 import financeIcon from '../assets/icons/finance.svg'
 import inventoryIcon from '../assets/icons/inventory.svg'
@@ -5,6 +6,41 @@ import ventasIcon from '../assets/icons/ventas.svg'
 import lyraImage from '../assets/images/Lyra.png'
 
 export default function Producto() {
+  const [openItem, setOpenItem] = useState(null)
+
+  const accordionItems = [
+    {
+      id: 'requisitos',
+      title: 'Requisitos para Comenzar',
+      content:
+        'Para registrarte en Kosmos, tu negocio debe estar formalmente constituido, inscrito en la Dirección General de Ingresos (DGI) y contar con un número RUC válido. Esto nos permite garantizar un entorno confiable y enfocado en negocios reales.',
+    },
+    {
+      id: 'seguridad',
+      title: 'Seguridad de la Información',
+      content:
+        'Los datos de tu negocio están protegidos y almacenados de forma segura. Kosmos no utiliza tu información para entrenar modelos de inteligencia artificial ni compartirla con terceros. Toda la información es privada y está destinada exclusivamente para el uso del propietario del negocio.',
+    },
+    {
+      id: 'equipo',
+      title: 'Gestión de Equipo',
+      content:
+        'Kosmos te permite añadir miembros de tu equipo (staff) y asignarles acceso dentro de la plataforma. Esto facilita la gestión de operaciones diarias y el seguimiento del rendimiento de cada usuario.',
+    },
+    {
+      id: 'acceso',
+      title: 'Acceso a la Plataforma',
+      content:
+        'Puedes acceder a Kosmos desde cualquier dispositivo con conexión a internet. No requiere instalaciones complejas, lo que facilita su uso en cualquier momento y lugar.',
+    },
+    {
+      id: 'facil',
+      title: 'Fácil de Usar',
+      content:
+        'La plataforma está diseñada para ser intuitiva y accesible, permitiendo que cualquier usuario pueda gestionar su negocio sin necesidad de conocimientos técnicos.',
+    },
+  ]
+
   return (
     <section id="producto" className="producto-section">
       <div className="producto-shell">
@@ -51,6 +87,40 @@ export default function Producto() {
               Recibe recomendaciones, responde preguntas y obtén análisis en tiempo real para mejorar el rendimiento de tu negocio.
             </p>
           </article>
+        </div>
+
+        <div className="producto-accordion-block">
+          <div className="producto-accordion-heading">
+            <h3>Aspectos Importantes</h3>
+          </div>
+
+          <div className="producto-accordion-list">
+            {accordionItems.map((item) => {
+              const isOpen = openItem === item.id
+
+              return (
+                <div
+                  key={item.id}
+                  className={`producto-accordion-item${isOpen ? ' is-open' : ''}`}
+                >
+                  <button
+                    type="button"
+                    className="producto-accordion-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => {
+                      setOpenItem((current) => (current === item.id ? null : item.id))
+                    }}
+                  >
+                    <span>{item.title}</span>
+                  </button>
+
+                  <div className="producto-accordion-content">
+                    <p>{item.content}</p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

@@ -78,8 +78,8 @@ function App() {
   const navItems = [
     { href: '#inicio', label: 'Inicio' },
     { href: '#producto', label: 'Producto' },
-    { href: '#sobre-ia', label: 'Lyra' },
     { href: '#precios', label: 'Precios' },
+    { href: '#sobre-ia', label: 'Lyra' },
     { href: '#equipo', label: 'Equipo' },
     { href: '#sobre-kosmos', label: 'Sobre KOSMOS' },
   ]
@@ -113,8 +113,8 @@ function App() {
       <main>
         <Inicio onNavigate={handleAnchorNavigation} />
         <Producto />
-        <Lyra />
         <Precios />
+        <Lyra />
         <Equipo />
         <SobreKOSMOS />
       </main>

@@ -70,7 +70,7 @@
 
 .equipo-list {
   display: grid;
-  gap: 1.55rem;
+  gap: 2.35rem;
   max-width: 560px;
   margin: 0 auto;
 }
@@ -91,6 +91,25 @@
   box-shadow: inset 0 0 0 4px rgba(250, 252, 252, 0.9);
 }
 
+.equipo-avatar-photo {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  background: #dfe6f2;
+  border: none;
+  outline: 2px solid rgba(0, 12, 120, 0.16);
+  outline-offset: 0.38rem;
+  box-shadow: 0 0 0 4px rgba(250, 252, 252, 0.9);
+}
+
+.equipo-avatar-photo-cristhian {
+  object-position: center 18%;
+}
+
+.equipo-avatar-photo-elisa {
+  object-position: center 14%;
+}
+
 .equipo-member-copy h4 {
   margin: 0;
   color: #011379;
@@ -100,7 +119,7 @@
 }
 
 .equipo-member-copy p {
-  margin: 0.45rem 0 0;
+  margin: 0.12rem 0 0;
   color: #060b2f;
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
   font-size: 1.12rem;
@@ -108,19 +127,44 @@
   white-space: nowrap;
 }
 
+.equipo-contact-links {
+  display: grid;
+  gap: 0.22rem;
+  margin-top: 0.38rem;
+}
+
 .equipo-link {
   display: inline-flex;
   align-items: center;
-  margin-top: 0.65rem;
+  gap: 0.45rem;
   color: #011379;
-  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
-  font-size: 1.2rem;
+  font-family: 'Space Grotesk SemiBold', Inter, system-ui, sans-serif;
+  font-size: 1.08rem;
   line-height: 1.3;
   text-decoration: none;
 }
 
+.equipo-contact-icon {
+  width: 1.22rem;
+  height: 1.22rem;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.equipo-mail-link .equipo-contact-icon {
+  filter: brightness(0) saturate(100%) invert(8%) sepia(97%) saturate(5068%) hue-rotate(233deg) brightness(80%) contrast(128%);
+}
+
+.equipo-mail-link {
+  color: #011379;
+}
+
 .equipo-link:hover {
   text-decoration: underline;
+}
+
+.equipo-mail-link:hover {
+  text-decoration: none;
 }
 
 @media (max-width: 900px) {
@@ -140,6 +184,10 @@
     grid-template-columns: 1fr;
     gap: 2.2rem;
     margin-top: 2.4rem;
+  }
+
+  .equipo-list {
+    gap: 1.9rem;
   }
 
   .equipo-group h3 {
@@ -177,6 +225,11 @@
   }
 
   .equipo-link {
-    font-size: 1.12rem;
+    font-size: 1rem;
+  }
+
+  .equipo-contact-icon {
+    width: 1.05rem;
+    height: 1.05rem;
   }
 }

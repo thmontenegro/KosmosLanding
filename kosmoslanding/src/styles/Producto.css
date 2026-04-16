@@ -125,6 +125,98 @@
   line-height: 1.7;
 }
 
+.producto-accordion-block {
+  margin-top: 2.75rem;
+}
+
+.producto-accordion-heading {
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+
+.producto-accordion-heading h3 {
+  margin: 0;
+  color: #000c78;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.producto-accordion-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.producto-accordion-item {
+  position: relative;
+  padding: 1px;
+  border-radius: 1.25rem;
+  background: #d8deea;
+  box-shadow: 0 6px 16px rgba(8, 37, 102, 0.05);
+}
+
+.producto-accordion-item::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: calc(1.25rem - 1px);
+  background: #fafcfc;
+}
+
+.producto-accordion-item > * {
+  position: relative;
+}
+
+.producto-accordion-trigger {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 1rem 3.3rem 1rem 1.3rem;
+  color: #000c78;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.producto-accordion-trigger::after {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  transform: translateY(-50%);
+  color: #011379;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.producto-accordion-item.is-open .producto-accordion-trigger::after {
+  content: '–';
+}
+
+.producto-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.34s ease, opacity 0.28s ease;
+}
+
+.producto-accordion-item.is-open .producto-accordion-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.producto-accordion-content p {
+  overflow: hidden;
+  margin: 0;
+  padding: 0 1.3rem 1.05rem;
+  color: #060b2f;
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.68;
+}
+
 @media (max-width: 900px) {
   .producto-section {
     padding: 3rem 1rem;
@@ -167,5 +259,33 @@
   .producto-card p {
     padding: 0.7rem 1.15rem 1.35rem;
     font-size: 1rem;
+  }
+
+  .producto-accordion-block {
+    margin-top: 2.2rem;
+  }
+
+  .producto-accordion-heading {
+    margin-bottom: 1rem;
+  }
+
+  .producto-accordion-list {
+    gap: 0.55rem;
+  }
+
+  .producto-accordion-trigger {
+    padding: 0.95rem 3rem 0.95rem 1.1rem;
+    font-size: 1.08rem;
+  }
+
+  .producto-accordion-trigger::after {
+    right: 1rem;
+    font-size: 1.25rem;
+  }
+
+  .producto-accordion-content p {
+    padding: 0 1.1rem 1rem;
+    font-size: 1rem;
+    line-height: 1.68;
   }
 }

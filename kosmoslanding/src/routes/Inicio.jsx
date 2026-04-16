@@ -2,7 +2,7 @@ import lightbulbIcon from '../assets/icons/lighbulb.svg'
 import warningIcon from '../assets/icons/warning.svg'
 import '../styles/Inicio.css'
 
-export default function Inicio() {
+export default function Inicio({ onNavigate }) {
   return (
     <section id="inicio" className="hero">
       <div className="hero-panel">
@@ -20,9 +20,36 @@ export default function Inicio() {
               <p>Descubre cómo Kosmos puede ayudarte a optimizar tu negocio.</p>
 
               <div className="hero-actions">
-                <a href="#producto" className="cta"><span className="cta-label">Ver producto</span></a>
-                <a href="#sobre-ia" className="cta"><span className="cta-label">Conocer Lyra</span></a>
-                <a href="#precios" className="cta"><span className="cta-label">Ver precios</span></a>
+                <a
+                  href="#producto"
+                  className="cta"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    onNavigate?.('#producto')
+                  }}
+                >
+                  <span className="cta-label">Ver producto</span>
+                </a>
+                <a
+                  href="#sobre-ia"
+                  className="cta"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    onNavigate?.('#sobre-ia')
+                  }}
+                >
+                  <span className="cta-label">Conocer Lyra</span>
+                </a>
+                <a
+                  href="#precios"
+                  className="cta"
+                  onClick={(event) => {
+                    event.preventDefault()
+                    onNavigate?.('#precios')
+                  }}
+                >
+                  <span className="cta-label">Ver precios</span>
+                </a>
               </div>
             </div>
           </div>
@@ -36,7 +63,7 @@ export default function Inicio() {
               />
               <h2>Problema</h2>
               <p>
-                Muchos negocios gestionan su información con hojas de cálculo o procesos manuales, lo que dificulta tener claridad financiera, controlar inventarios y tomar decisiones. Además, muchas soluciones disponibles son complejas, costosas y poco accesibles para quienes están comenzando.
+                Muchos negocios en Nicaragua usan procesos manuales o herramientas básicas, lo que limita la claridad financiera, el control de inventario y la toma de decisiones. Además, muchas soluciones son costosas y difíciles de usar.
                 </p>
             </article>
 
@@ -48,7 +75,7 @@ export default function Inicio() {
               />
               <h2>Solución</h2>
               <p>
-                Kosmos centraliza inventario, ventas y finanzas en una sola plataforma simple y accesible. Permite comprender la información del negocio con claridad, controlar operaciones y tomar decisiones inteligentes sin depender de sistemas complejos o costosos.
+                Kosmos centraliza tu negocio en una plataforma simple y accesible, permitiéndote entender tus datos, controlar operaciones y tomar mejores decisiones sin complicaciones.
               </p>
             </article>
           </div>

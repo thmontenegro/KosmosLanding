@@ -1,21 +1,217 @@
 .precios-section {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 3.25rem 1.25rem;
+  padding: 4rem 1.25rem;
   scroll-margin-top: var(--anchor-offset);
-  text-align: center;
   border-top: 1px solid #e5e7eb;
 }
 
-.precios-section h2 {
-  margin: 0 0 0.6rem;
-  color: #000c78;
-  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+.precios-shell {
+  max-width: 1180px;
+  margin: 0 auto;
 }
 
-.precios-section p {
+.precios-header {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.precios-header h2 {
   margin: 0;
+  color: #000c78;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+}
+
+.precios-header p {
+  margin: 1rem auto 0;
+  max-width: 54ch;
   color: #060b2f;
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
-  font-size: 1.12rem;
+  font-size: 1.24rem;
+  line-height: 1.7;
+}
+
+.precios-layout {
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 3.25rem;
+  margin-top: 3.8rem;
+}
+
+.precio-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 390px);
+  min-height: 100%;
+  padding: 5px;
+  border-radius: 1.35rem;
+  background: conic-gradient(
+    from 210deg at 50% 50%,
+    #000c78 0deg,
+    #233fa8 32deg,
+    #00b99f 72deg,
+    #28bea9 108deg,
+    #000c78 148deg,
+    #1a2f96 192deg,
+    #00b99f 236deg,
+    #39c5b0 280deg,
+    #000c78 324deg,
+    #102087 360deg
+  );
+  box-shadow: 0 12px 26px rgba(8, 37, 102, 0.08);
+}
+
+.precio-card::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: calc(1.35rem - 5px);
+  background: #fafcfc;
+}
+
+.precio-card > * {
+  position: relative;
+}
+
+.precio-card h3 {
+  margin: 0;
+  padding: 1.6rem 1.5rem 0;
+  color: #000c78;
+  text-align: center;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: 1.72rem;
+}
+
+.precio-amount-block {
+  padding: 1.1rem 1.5rem 0;
+  text-align: center;
+}
+
+.precio-amount {
+  margin: 0;
+  color: #000c78;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: clamp(3.2rem, 5vw, 4.2rem);
+  line-height: 1;
+}
+
+.precio-period {
+  margin: 0.65rem 0 0;
+  color: #060b2f;
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+  font-size: 1.16rem;
+  line-height: 1.5;
+}
+
+.precio-includes {
+  padding: 1.15rem 1.5rem 0;
+}
+
+.precio-includes-title {
+  margin: 0;
+  color: #011379;
+  text-align: center;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: 1.18rem;
+}
+
+.precio-includes-list {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.precio-includes-list li {
+  color: #060b2f;
+  text-align: center;
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+  font-size: 1.14rem;
+  line-height: 1.5;
+}
+
+.precio-trial {
+  margin: auto 0 0;
+  padding: 1.25rem 1.5rem 1.6rem;
+  color: #011379;
+  text-align: center;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: 1.14rem;
+  line-height: 1.6;
+}
+
+.precios-copy {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.35rem;
+  display: grid;
+  gap: 1.65rem;
+}
+
+.precios-copy-block h3 {
+  margin: 0;
+  color: #011379;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: 1.52rem;
+  line-height: 1.2;
+}
+
+.precios-copy-block p {
+  margin: 0.7rem 0 0;
+  color: #060b2f;
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+  font-size: 1.14rem;
+  line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+  .precios-section {
+    padding: 3rem 1rem;
+  }
+
+  .precios-header h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .precios-header p {
+    font-size: 1.05rem;
+  }
+
+  .precios-layout {
+    flex-direction: column;
+    justify-content: center;
+    margin-top: 2.9rem;
+    gap: 2rem;
+  }
+
+  .precio-card h3 {
+    font-size: 1.52rem;
+  }
+
+  .precios-copy {
+    width: 100%;
+    padding-top: 0;
+    gap: 1.35rem;
+  }
+
+  .precios-copy-block h3 {
+    font-size: 1.3rem;
+  }
+
+  .precios-copy-block p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .precio-period,
+  .precio-includes-title,
+  .precio-includes-list li,
+  .precio-trial {
+    font-size: 1.06rem;
+  }
 }

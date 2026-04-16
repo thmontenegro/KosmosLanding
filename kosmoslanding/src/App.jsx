@@ -9,14 +9,68 @@ import kosmosLogo from './assets/icons/Kosmos Logo.svg'
 import './App.css'
 
 function App() {
+  const scrollToHash = (hash, behavior = 'smooth') => {
+    if (hash === '#inicio') {
+      window.scrollTo({
+        top: 0,
+        behavior,
+      })
+
+      return
+    }
+
+    const targetSection = document.querySelector(hash)
+
+    if (!targetSection) {
+      return
+    }
+
+    const topbar = document.querySelector('.topbar')
+    const targetHeading = targetSection.querySelector('h1, h2, h3')
+    const anchorTarget = targetHeading ?? targetSection
+    const topbarHeight = topbar?.offsetHeight ?? 0
+    const extraOffset = 28
+    const nextTop = window.scrollY + anchorTarget.getBoundingClientRect().top - topbarHeight - extraOffset
+
+    window.scrollTo({
+      top: Math.max(0, nextTop),
+      behavior,
+    })
+  }
+
+  const alignHashSection = (hash, behavior = 'smooth') => {
+    requestAnimationFrame(() => {
+      scrollToHash(hash, behavior)
+
+      window.setTimeout(() => {
+        scrollToHash(hash, 'auto')
+      }, 220)
+    })
+  }
+
+  const handleAnchorNavigation = (hash) => {
+    setActiveHash(hash)
+
+    if (window.location.hash !== hash) {
+      window.history.pushState(null, '', hash)
+    }
+
+    alignHashSection(hash)
+  }
+
   const [activeHash, setActiveHash] = useState(window.location.hash || '#inicio')
 
   useEffect(() => {
     const handleHashChange = () => {
-      setActiveHash(window.location.hash || '#inicio')
+      const nextHash = window.location.hash || '#inicio'
+
+      setActiveHash(nextHash)
+      alignHashSection(nextHash)
     }
 
     window.addEventListener('hashchange', handleHashChange)
+
+    alignHashSection(window.location.hash || '#inicio', 'auto')
 
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
@@ -43,6 +97,10 @@ function App() {
                 <a
                   href={item.href}
                   className={activeHash === item.href ? 'active' : ''}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    handleAnchorNavigation(item.href)
+                  }}
                 >
                   {item.label}
                 </a>
@@ -53,7 +111,7 @@ function App() {
       </header>
 
       <main>
-        <Inicio />
+        <Inicio onNavigate={handleAnchorNavigation} />
         <Producto />
         <Lyra />
         <Precios />

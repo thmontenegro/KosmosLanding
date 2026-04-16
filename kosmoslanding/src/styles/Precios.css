@@ -198,8 +198,13 @@
   .precios-layout {
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     margin-top: 2.9rem;
     gap: 2rem;
+  }
+
+  .precio-card {
+    margin: 0 auto;
   }
 
   .precio-card h3 {

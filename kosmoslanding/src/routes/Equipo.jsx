@@ -199,7 +199,7 @@ export default function Equipo() {
                   <p>Desarrollo Ejecutivo · Gestión del Servicio</p>
                   <div className="equipo-contact-links">
                     <a
-                      href="https://www.linkedin.com/in/pablo-garcia/"
+                      href="https://www.linkedin.com/in/pablo-garc%C3%ADa-171749297/"
                       className="equipo-link"
                       target="_blank"
                       rel="noreferrer"

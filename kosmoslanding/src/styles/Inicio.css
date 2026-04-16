@@ -132,7 +132,7 @@
 
 .cta:hover {
   transform: translateY(-2px);
-  background: #ffffff;
+  background: #fafcfc;
   box-shadow: 0 14px 28px rgba(8, 37, 102, 0.2);
 }
 
@@ -176,7 +176,7 @@
   position: absolute;
   inset: 7px;
   border-radius: calc(1.25rem - 7px);
-  background: #ffffff;
+  background: #fafcfc;
 }
 
 .hero-block > * {

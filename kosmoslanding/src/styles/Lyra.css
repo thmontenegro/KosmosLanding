@@ -1,21 +1,175 @@
 .lyra-section {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 3.25rem 1.25rem;
+  padding: 4rem 1.25rem;
   scroll-margin-top: var(--anchor-offset);
-  text-align: center;
   border-top: 1px solid #e5e7eb;
 }
 
+.lyra-shell {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding-left: 2.5rem;
+  text-align: center;
+}
+
 .lyra-section h2 {
-  margin: 0 0 0.6rem;
+  margin: 0;
   color: #000c78;
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+}
+
+.lyra-section h3 {
+  margin: 0.9rem 0 0;
+  color: #011379;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.2;
 }
 
 .lyra-section p {
-  margin: 0;
+  margin: 1.2rem auto 0;
+  max-width: 58ch;
   color: #060b2f;
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
-  font-size: 1.12rem;
+  font-size: 1.16rem;
+  line-height: 1.75;
+}
+
+.lyra-content-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 470px) minmax(720px, 1fr);
+  align-items: start;
+  gap: 2.2rem;
+  margin-top: 2rem;
+}
+
+.lyra-video-wrap {
+  max-width: 470px;
+  margin: 0 0 0 calc(50% - 50vw + 40rem);
+  transform: translateY(-2.5rem);
+}
+
+.lyra-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 0.9;
+}
+
+.lyra-capabilities {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  justify-self: start;
+  margin-left: -0.35rem;
+}
+
+.lyra-capabilities-block {
+  text-align: left;
+  margin-top: 2rem;
+}
+
+.lyra-capabilities-block h4 {
+  margin: 0 0 1.2rem;
+  color: #000c78;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.lyra-capabilities li {
+  display: grid;
+  grid-template-columns: 1.95rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.8rem;
+  color: #060b2f;
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+  font-size: 1.14rem;
+  line-height: 1.55;
+}
+
+.lyra-capabilities li span {
+  white-space: nowrap;
+}
+
+.lyra-capabilities li + li {
+  margin-top: 1.35rem;
+}
+
+.lyra-bullet-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: 0.08rem;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .lyra-section {
+    padding: 3rem 1rem;
+  }
+
+  .lyra-section h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .lyra-shell {
+    padding-left: 0;
+  }
+
+  .lyra-section h3 {
+    font-size: 1.3rem;
+  }
+
+  .lyra-section p {
+    font-size: 1.03rem;
+  }
+
+  .lyra-content-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 1.6rem;
+  }
+
+  .lyra-video-wrap {
+    max-width: 360px;
+    margin: 0 auto;
+    transform: none;
+  }
+
+  .lyra-capabilities {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .lyra-capabilities-block {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .lyra-capabilities-block h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .lyra-capabilities li {
+    font-size: 1rem;
+    grid-template-columns: 1.5rem minmax(0, 1fr);
+    line-height: 1.65;
+  }
+
+  .lyra-capabilities li span {
+    white-space: normal;
+  }
+
+  .lyra-bullet-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
 }

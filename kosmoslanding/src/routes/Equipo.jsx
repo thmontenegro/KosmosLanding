@@ -3,6 +3,7 @@ import cristhianPhoto from '../assets/images/cristhian.png'
 import elisaPhoto from '../assets/images/elisa.png'
 import mariangelesPhoto from '../assets/images/mariangeles.jpg'
 import mitchellPhoto from '../assets/images/mitchell.jpg'
+import pabloPhoto from '../assets/images/pablo.jpg'
 import thelmaPhoto from '../assets/images/thelma.png'
 import linkedinIcon from '../assets/icons/LinkedinIcon.svg'
 import mailIcon from '../assets/icons/mailIcon.svg'
@@ -193,7 +194,11 @@ export default function Equipo() {
               </article>
 
               <article className="equipo-member">
-                <div className="equipo-avatar" aria-hidden="true" />
+                <img
+                  className="equipo-avatar equipo-avatar-photo"
+                  src={pabloPhoto}
+                  alt="Pablo García"
+                />
                 <div className="equipo-member-copy">
                   <h4>Pablo García</h4>
                   <p>Desarrollo Ejecutivo · Gestión del Servicio</p>

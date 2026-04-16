@@ -1,21 +1,104 @@
 .sobre-kosmos-section {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 3.25rem 1.25rem;
+  padding: 4rem 1.25rem;
   scroll-margin-top: var(--anchor-offset);
-  text-align: center;
   border-top: 1px solid #e5e7eb;
 }
 
-.sobre-kosmos-section h2 {
-  margin: 0 0 0.6rem;
+.sobre-kosmos-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.sobre-kosmos-header {
+  max-width: 1240px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sobre-kosmos-header h2 {
+  margin: 0;
+  color: #000c78;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+}
+
+.sobre-kosmos-header p {
+  margin: 1rem auto 0;
+  max-width: 1120px;
+  color: #060b2f;
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+  font-size: 1.16rem;
+  line-height: 1.78;
+  text-align: justify;
+}
+
+.sobre-kosmos-content {
+  max-width: 1120px;
+  margin: 2.75rem auto 0;
+}
+
+.sobre-kosmos-acronym-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem 1.8rem;
+  align-items: end;
+}
+
+.sobre-kosmos-acronym-list p,
+.sobre-kosmos-acronym-copy {
+  margin: 0;
+  color: #060b2f;
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+}
+
+.sobre-kosmos-acronym-list p {
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  line-height: 1.12;
+}
+
+.sobre-kosmos-acronym-list strong {
   color: #000c78;
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
 }
 
-.sobre-kosmos-section p {
-  margin: 0;
-  color: #060b2f;
-  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
-  font-size: 1.12rem;
+.sobre-kosmos-acronym-copy {
+  max-width: 82ch;
+  margin: 1.5rem auto 0;
+  font-size: 1.14rem;
+  line-height: 1.78;
+}
+
+@media (max-width: 900px) {
+  .sobre-kosmos-section {
+    padding: 3rem 1rem;
+  }
+
+  .sobre-kosmos-header h2 {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .sobre-kosmos-header p {
+    font-size: 1.05rem;
+    text-align: justify;
+  }
+
+  .sobre-kosmos-content {
+    margin-top: 2.2rem;
+  }
+
+  .sobre-kosmos-acronym-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.95rem 1rem;
+  }
+
+  .sobre-kosmos-acronym-list p {
+    font-size: 1.45rem;
+  }
+
+  .sobre-kosmos-acronym-copy {
+    font-size: 1.03rem;
+    margin-top: 1.2rem;
+  }
 }

@@ -1,0 +1,21 @@
+.sobre-kosmos-section {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 3.25rem 1.25rem;
+  scroll-margin-top: var(--anchor-offset);
+  text-align: center;
+  border-top: 1px solid #e5e7eb;
+}
+
+.sobre-kosmos-section h2 {
+  margin: 0 0 0.6rem;
+  color: #000c78;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+}
+
+.sobre-kosmos-section p {
+  margin: 0;
+  color: #060b2f;
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+  font-size: 1.12rem;
+}

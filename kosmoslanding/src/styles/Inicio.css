@@ -1,0 +1,306 @@
+.hero {
+  position: relative;
+  min-height: 64vh;
+  padding: 3rem 1.25rem;
+  scroll-margin-top: var(--anchor-offset);
+  background:
+    linear-gradient(rgba(6, 11, 47, 0.46), rgba(6, 11, 47, 0.46)),
+    url('../assets/images/fondoInicio.png') center / cover no-repeat;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(6, 11, 47, 0.14) 0%, rgba(6, 11, 47, 0.24) 100%);
+  pointer-events: none;
+}
+
+.hero-panel {
+  position: relative;
+  z-index: 1;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 0 0;
+}
+
+.hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(420px, 0.92fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: stretch;
+}
+
+.hero-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1.2rem;
+  max-width: 100%;
+  text-align: left;
+  min-height: 100%;
+  padding: clamp(2.2rem, 3.6vw, 3.2rem) clamp(2rem, 2.8vw, 2.75rem)
+    clamp(2.2rem, 3vw, 2.6rem) clamp(1.5rem, 2.8vw, 2.8rem);
+  isolation: isolate;
+}
+
+.hero-copy::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  border-radius: 0 1.75rem 1.75rem 0;
+  background: rgba(6, 11, 47, 0.7);
+  box-shadow: 0 20px 44px rgba(6, 11, 47, 0.16);
+  backdrop-filter: blur(8px);
+  z-index: -1;
+}
+
+.hero-copy > * {
+  position: relative;
+}
+
+.hero-copy-main {
+  max-width: 37rem;
+}
+
+.hero-copy-footer {
+  max-width: 35rem;
+  margin-top: 4rem;
+}
+
+.hero-copy-footer h2 {
+  margin: 0;
+  color: #ffffff;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+}
+
+.hero-copy-footer p {
+  margin: 0.7rem 0 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+
+.hero-title {
+  margin: 0;
+  color: #ffffff;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  line-height: 1.02;
+  text-wrap: balance;
+  max-width: 11ch;
+}
+
+.hero-subtitle {
+  margin: 0;
+  max-width: 36ch;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+  font-size: 1.32rem;
+  line-height: 1.65;
+}
+
+.cta {
+  display: inline-block;
+  margin-top: 3rem;
+  padding: 0.95rem 1.45rem;
+  border-radius: 0.9rem;
+  text-decoration: none;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #000c78;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 22px rgba(8, 37, 102, 0.16);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cta-label {
+  display: inline-block;
+  font-weight: 700;
+  color: #000c78;
+  -webkit-text-fill-color: #000c78;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 14px 28px rgba(8, 37, 102, 0.2);
+}
+
+.hero-highlights {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  width: min(100%, 540px);
+  height: 100%;
+  gap: 1.5rem;
+  align-content: stretch;
+  justify-self: end;
+}
+
+.hero-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  padding: 7px;
+  border-radius: 1.25rem;
+  background: conic-gradient(
+    from 210deg at 50% 50%,
+    #000c78 0deg,
+    #233fa8 32deg,
+    #00b99f 72deg,
+    #28bea9 108deg,
+    #000c78 148deg,
+    #1a2f96 192deg,
+    #00b99f 236deg,
+    #39c5b0 280deg,
+    #000c78 324deg,
+    #102087 360deg
+  );
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.26), 0 0 24px rgba(255, 255, 255, 0.18), 0 18px 34px rgba(255, 255, 255, 0.16);
+}
+
+.hero-block::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: calc(1.25rem - 7px);
+  background: #ffffff;
+}
+
+.hero-block > * {
+  position: relative;
+}
+
+.hero-block-icon {
+  width: 3.8rem;
+  height: 3.8rem;
+  margin: 1.5rem 1.5rem 0;
+  display: block;
+  align-self: flex-start;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(9%) sepia(94%) saturate(4864%) hue-rotate(237deg) brightness(78%) contrast(126%);
+}
+
+.hero-block h2,
+.hero-block p {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.hero-block h2 {
+  margin: 0;
+  padding-top: 1rem;
+  color: #000c78;
+  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
+  font-size: 1.3rem;
+}
+
+.hero-block p {
+  margin: 0;
+  padding-top: 0.7rem;
+  padding-bottom: 1.5rem;
+  color: #060b2f;
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+  font-size: 1.18rem;
+  line-height: 1.7;
+  flex: 1;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    padding: 1.5rem 1rem 2rem;
+  }
+
+  .hero-panel {
+    padding: 1rem 0 0;
+  }
+
+  .hero-top {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    text-align: center;
+    padding: 1.6rem 1.35rem;
+  }
+
+  .hero-copy::before {
+    left: 0;
+    border-radius: 1.45rem;
+  }
+
+  .hero-copy-main,
+  .hero-copy-footer {
+    max-width: none;
+  }
+
+  .hero-copy-footer h2,
+  .hero-copy-footer p {
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 3rem);
+    max-width: none;
+  }
+
+  .hero-subtitle {
+    font-size: 1.15rem;
+    max-width: none;
+  }
+
+  .hero-highlights {
+    width: 100%;
+    justify-self: stretch;
+    margin-top: 0.25rem;
+  }
+
+  .hero-block h2,
+  .hero-block p {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+
+  .hero-block-icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    margin: 1.15rem 1.15rem 0;
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 0.55rem;
+  }
+
+  .hero-actions .cta {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+}

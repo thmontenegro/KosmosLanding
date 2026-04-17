@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Equipo from './routes/Equipo'
 import Inicio from './routes/Inicio'
 import Precios from './routes/Precios'
@@ -18,6 +18,8 @@ const NAV_ITEMS = [
 ]
 
 function App() {
+  const navLinksRef = useRef(null)
+  const navItemRefs = useRef({})
   const scrollToHash = (hash, behavior = 'smooth') => {
     if (hash === '#inicio') {
       window.scrollTo({
@@ -68,6 +70,11 @@ function App() {
   }
 
   const [activeHash, setActiveHash] = useState(window.location.hash || '#inicio')
+  const [navIndicatorStyle, setNavIndicatorStyle] = useState({
+    width: 0,
+    transform: 'translateX(0px)',
+    opacity: 0,
+  })
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -133,6 +140,36 @@ function App() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  useLayoutEffect(() => {
+    const updateNavIndicator = () => {
+      const navElement = navLinksRef.current
+      const activeLink = navItemRefs.current[activeHash]
+
+      if (!navElement || !activeLink) {
+        setNavIndicatorStyle((currentStyle) => ({
+          ...currentStyle,
+          opacity: 0,
+        }))
+        return
+      }
+
+      const navBounds = navElement.getBoundingClientRect()
+      const linkBounds = activeLink.getBoundingClientRect()
+      const offsetX = linkBounds.left - navBounds.left
+
+      setNavIndicatorStyle({
+        width: linkBounds.width,
+        transform: `translateX(${offsetX}px)`,
+        opacity: 1,
+      })
+    }
+
+    updateNavIndicator()
+    window.addEventListener('resize', updateNavIndicator)
+
+    return () => window.removeEventListener('resize', updateNavIndicator)
+  }, [activeHash])
+
   return (
     <>
       <header className="topbar">
@@ -140,12 +177,17 @@ function App() {
           <img src={kosmosLogo} alt="KOSMOS" className="brand-logo" />
         </div>
         <nav aria-label="Main navigation">
-          <ul className="nav-links">
+          <ul className="nav-links" ref={navLinksRef}>
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   className={activeHash === item.href ? 'active' : ''}
+                  ref={(element) => {
+                    if (element) {
+                      navItemRefs.current[item.href] = element
+                    }
+                  }}
                   onClick={(event) => {
                     event.preventDefault()
                     handleAnchorNavigation(item.href)
@@ -155,6 +197,12 @@ function App() {
                 </a>
               </li>
             ))}
+
+            <span
+              className="nav-indicator"
+              aria-hidden="true"
+              style={navIndicatorStyle}
+            />
           </ul>
         </nav>
       </header>

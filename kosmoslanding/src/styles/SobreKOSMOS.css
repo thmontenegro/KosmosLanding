@@ -17,7 +17,7 @@
 
 .sobre-kosmos-header h2 {
   margin: 0;
-  color: #000c78;
+  color: var(--brand);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1.02;
@@ -27,7 +27,7 @@
 .sobre-kosmos-header p {
   margin: 1rem auto 0;
   max-width: 1120px;
-  color: #060b2f;
+  color: var(--text);
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
   font-size: 1.16rem;
   line-height: 1.78;
@@ -55,7 +55,7 @@
 .sobre-kosmos-acronym-list p,
 .sobre-kosmos-acronym-copy {
   margin: 0;
-  color: #060b2f;
+  color: var(--text);
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
 }
 
@@ -72,7 +72,7 @@
 }
 
 .sobre-kosmos-acronym-list strong {
-  color: #000c78;
+  color: var(--brand);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
 }
 
@@ -87,7 +87,7 @@
 .sobre-kosmos-quote {
   margin: 2.95rem 0 0;
   max-width: 100%;
-  color: #000c78;
+  color: var(--brand);
   text-align: left;
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: clamp(1.64rem, 2.55vw, 2.16rem);
@@ -110,7 +110,7 @@
 
 .sobre-lyra-copy h3 {
   margin: 0;
-  color: #000c78;
+  color: var(--brand);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: clamp(1.75rem, 3vw, 2.4rem);
   line-height: 1.12;
@@ -118,7 +118,7 @@
 
 .sobre-lyra-copy p {
   margin: 1rem 0 0;
-  color: #060b2f;
+  color: var(--text);
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
   font-size: 1.14rem;
   line-height: 1.8;
@@ -193,7 +193,7 @@
   position: relative;
   z-index: 1;
   margin: 0.75rem 0 0;
-  color: rgba(6, 11, 47, 0.7);
+  color: var(--muted);
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
   font-size: 0.88rem;
   line-height: 1.4;

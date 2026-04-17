@@ -17,7 +17,7 @@
 
 .equipo-header h2 {
   margin: 0;
-  color: #000c78;
+  color: var(--brand);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1.02;
@@ -27,7 +27,7 @@
 .equipo-header p {
   margin: 1rem auto 0;
   max-width: 60ch;
-  color: #060b2f;
+  color: var(--text);
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
   font-size: 1.18rem;
   line-height: 1.75;
@@ -61,7 +61,7 @@
 .equipo-group h3 {
   margin: 0 0 1.45rem;
   padding-left: calc(7.2rem + 1.5rem);
-  color: #011379;
+  color: var(--brand);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: 1.5rem;
   line-height: 1.2;
@@ -86,9 +86,14 @@
   width: 7.2rem;
   height: 7.2rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(0, 185, 159, 0.14), rgba(0, 12, 120, 0.18));
-  border: 2px solid rgba(0, 12, 120, 0.16);
-  box-shadow: inset 0 0 0 4px rgba(250, 252, 252, 0.9);
+  /* remove solid border; render a slightly thicker gradient ring via border-image */
+  border: 4px solid transparent;
+  border-image-source: conic-gradient(from 90deg, #000c78, var(--brand));
+  border-image-slice: 1;
+  box-shadow: none;
+  background: transparent;
+  position: relative;
+  overflow: hidden;
 }
 
 .equipo-avatar-photo {
@@ -97,9 +102,9 @@
   object-position: center;
   background: #dfe6f2;
   border: none;
-  outline: 2px solid rgba(0, 12, 120, 0.16);
-  outline-offset: 0.38rem;
-  box-shadow: 0 0 0 4px rgba(250, 252, 252, 0.9);
+  outline: none;
+  outline-offset: 0;
+  box-shadow: none;
 }
 
 .equipo-avatar-photo-cristhian {
@@ -112,7 +117,7 @@
 
 .equipo-member-copy h4 {
   margin: 0;
-  color: #011379;
+  color: var(--brand);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: 1.2rem;
   line-height: 1.25;
@@ -120,7 +125,7 @@
 
 .equipo-member-copy p {
   margin: 0.12rem 0 0;
-  color: #060b2f;
+  color: var(--text);
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
   font-size: 1.12rem;
   line-height: 1.65;
@@ -137,7 +142,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: #011379;
+  color: var(--brand);
   font-family: 'Space Grotesk SemiBold', Inter, system-ui, sans-serif;
   font-size: 1.08rem;
   line-height: 1.3;
@@ -155,7 +160,7 @@
   /* use explicit size (no transform) to keep SVG rendering crisp */
   width: 1.3rem;
   height: 1.3rem;
-  filter: brightness(0) saturate(100%) invert(8%) sepia(97%) saturate(5068%) hue-rotate(233deg) brightness(80%) contrast(128%);
+  filter: none;
   transform: none;
   backface-visibility: hidden;
   -webkit-transform: none;
@@ -163,7 +168,7 @@
 }
 
 .equipo-mail-link {
-  color: #011379;
+  color: var(--brand);
 }
 
 .equipo-link:hover {
@@ -247,26 +252,77 @@
     backface-visibility: hidden;
     -webkit-transform: none;
     image-rendering: -webkit-optimize-contrast;
+    /* Ensure mail icon uses the same brand blue on mobile */
+    filter: none !important;
+    -webkit-filter: none !important;
+    color: var(--brand) !important;
+    fill: var(--brand) !important;
   }
 
-  /* Mobile: nudge entire mail block and its parts a bit further left */
+  /* Mobile: align mail block with the LinkedIn link */
   .equipo-mail-link {
-    margin-left: -1rem;
+    margin-left: 0;
   }
 
   .equipo-mail-link .equipo-contact-icon {
-    transform: translateX(-0.16rem);
+    transform: translateX(-0.04rem);
   }
 
   .equipo-mail-link span {
-    margin-left: -0.2rem;
+    margin-left: 0.12rem;
     display: inline-block;
-    transform: translateX(-0.06rem);
+    transform: translateX(0rem);
   }
 }
 
 /* Desktop: tighten text alignment with LinkedIn link */
 .equipo-mail-link span {
-  margin-left: -0.2rem;
+  margin-left: -0.1rem;
   display: inline-block;
+}
+
+/* Dark-mode: force contact icons and contact text to white */
+[data-theme="dark"] .equipo-link,
+[data-theme="dark"] .equipo-link span,
+[data-theme="dark"] .equipo-mail-link {
+  color: var(--text) !important;
+}
+
+/* contact icon dark overrides remain above */
+[data-theme="dark"] .equipo-avatar {
+  /* keep the same gradient ring in dark mode but allow colors from variables */
+  border-image-source: conic-gradient(from 90deg, #000c78, var(--brand));
+}
+
+[data-theme="light"] .equipo-avatar {
+  border-image-source: conic-gradient(from 90deg, #000c78, var(--brand));
+}
+
+/* Inline SVG sizing and theme-aware fill */
+.equipo-contact-icon svg {
+  width: 1.22rem;
+  height: 1.22rem;
+  display: block;
+}
+.equipo-mail-link .equipo-contact-icon svg {
+  width: 1.18rem;
+  height: 1.18rem;
+}
+.equipo-contact-icon svg path,
+.equipo-contact-icon svg g,
+.equipo-contact-icon svg circle {
+  fill: var(--brand) !important;
+}
+
+/* Dark-mode: add a thin, lighter ring around team avatars so they stand out */
+[data-theme="dark"] .equipo-avatar {
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.03) !important;
+  background: linear-gradient(135deg, rgba(0, 185, 159, 0.04), rgba(0, 12, 120, 0.04));
+}
+
+[data-theme="dark"] .equipo-avatar-photo {
+  outline: 1px solid rgba(255, 255, 255, 0.06) !important;
+  outline-offset: 0.22rem !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.02) !important;
 }

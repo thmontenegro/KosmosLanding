@@ -5,6 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/src/assets/icons/KosmosFavicon.svg?v=20260416" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>kosmoslanding</title>
+    <!-- Theme init: set data-theme early to avoid FOUC (reads stored preference or system preference) -->
+    <script>
+      (function(){
+        try{
+          var stored = localStorage.getItem('site-theme');
+          if(stored){ document.documentElement.setAttribute('data-theme', stored); }
+          else if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){ document.documentElement.setAttribute('data-theme','dark'); }
+        }catch(e){}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

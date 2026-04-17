@@ -81,7 +81,7 @@
 
 .hero-copy-footer h2 {
   margin: 0;
-  color: #ffffff;
+  color: var(--on-accent);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: clamp(1.42rem, 2vw, 1.78rem);
   white-space: nowrap;
@@ -98,7 +98,7 @@
 
 .hero-title {
   margin: 0;
-  color: #ffffff;
+  color: var(--on-accent);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: clamp(2.5rem, 5vw, 4.25rem);
   line-height: 1.02;
@@ -124,7 +124,7 @@
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: 1.18rem;
   font-weight: 700;
-  color: #000c78;
+  color: var(--brand);
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid rgba(255, 255, 255, 0.4);
   box-shadow: 0 10px 22px rgba(8, 37, 102, 0.16);
@@ -134,8 +134,8 @@
 .cta-label {
   display: inline-block;
   font-weight: 700;
-  color: #000c78;
-  -webkit-text-fill-color: #000c78;
+  color: var(--brand);
+  -webkit-text-fill-color: var(--brand);
 }
 
 .cta:hover {
@@ -160,7 +160,7 @@
 .hero-highlights-title {
   margin: 0;
   padding: 3.2rem 1.5rem 0;
-  color: #000c78;
+  color: var(--brand);
   text-align: center;
   display: flex;
   align-items: center;
@@ -275,7 +275,7 @@
 .hero-block-text h2 {
   margin: 0;
   padding-top: 2.45rem;
-  color: #000c78;
+  color: var(--brand);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: 1.3rem;
   text-align: left;
@@ -285,7 +285,7 @@
   margin: 0;
   padding-top: 0.8rem;
   padding-bottom: 1.5rem;
-  color: #060b2f;
+  color: var(--text);
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
   font-size: 1.18rem;
   line-height: 1.7;
@@ -435,3 +435,25 @@
     image-rendering: -webkit-optimize-contrast;
   }
 }
+
+  /* Force Inicio (hero) to render exactly like light mode regardless of theme */
+  .hero .hero-block-text h2,
+  .hero-highlights-title,
+  .hero .cta,
+  .hero .cta-label {
+    color: #000083 !important; /* light-mode brand */
+    -webkit-text-fill-color: #000083 !important;
+  }
+
+  .hero .hero-block-text p {
+    color: #111827 !important; /* light-mode body text */
+  }
+
+  /* Ensure inline SVG icons inside hero keep their authored colors */
+  .hero .hero-block-icon svg path,
+  .hero .hero-block-icon svg g,
+  .hero .hero-block-icon svg circle {
+    fill: inherit !important;
+    stroke: inherit !important;
+  }
+

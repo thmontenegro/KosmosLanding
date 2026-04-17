@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import '../styles/Producto.css'
-import financeIcon from '../assets/icons/finance.svg'
-import inventoryIcon from '../assets/icons/inventory.svg'
-import ventasIcon from '../assets/icons/ventas.svg'
+import financeIcon from '../assets/icons/finance.svg?raw'
+import inventoryIcon from '../assets/icons/inventory.svg?raw'
+import ventasIcon from '../assets/icons/ventas.svg?raw'
 import lyraImage from '../assets/images/Lyra.png'
+import lyraDM from '../assets/icons/lyraDM.svg'
+import useTheme from '../hooks/useTheme'
 
 export default function Producto() {
   const [openItem, setOpenItem] = useState(null)
+  const [theme] = useTheme()
 
   const accordionItems = [
     {
@@ -59,7 +62,7 @@ export default function Producto() {
 
             <div className="producto-grid">
               <article className="producto-card">
-                <img className="producto-card-icon producto-card-icon-svg" src={inventoryIcon} alt="Inventario" />
+                <span className="producto-card-icon producto-card-icon-svg" aria-hidden="true" dangerouslySetInnerHTML={{ __html: inventoryIcon }} />
                 <h4>Gestión de Inventario</h4>
                 <p>
                   Controla tus productos en tiempo real, evita pérdidas y mantén niveles óptimos de stock sin complicaciones.
@@ -67,7 +70,7 @@ export default function Producto() {
               </article>
 
               <article className="producto-card">
-                <img className="producto-card-icon producto-card-icon-svg" src={ventasIcon} alt="Ventas" />
+                <span className="producto-card-icon producto-card-icon-svg" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ventasIcon }} />
                 <h4>Gestión de Ventas</h4>
                 <p>
                   Registra, visualiza y analiza tus ventas para entender el rendimiento de tu negocio y tomar mejores decisiones.
@@ -75,7 +78,7 @@ export default function Producto() {
               </article>
 
               <article className="producto-card">
-                <img className="producto-card-icon producto-card-icon-svg" src={financeIcon} alt="Control financiero" />
+                <span className="producto-card-icon producto-card-icon-svg" aria-hidden="true" dangerouslySetInnerHTML={{ __html: financeIcon }} />
                 <h4>Control Financiero</h4>
                 <p>
                   Accede a información clara sobre ingresos, gastos y ganancias sin depender de procesos manuales o complejos.
@@ -83,7 +86,17 @@ export default function Producto() {
               </article>
 
               <article className="producto-card">
-                <img className="producto-card-icon producto-card-icon-lyra" src={lyraImage} alt="Lyra" />
+                <img
+                  className="producto-card-icon producto-card-icon-lyra"
+                  src={theme === 'dark' ? lyraDM : lyraImage}
+                  alt="Lyra"
+                  onError={(e) => {
+                    // fallback to PNG if dark SVG asset is missing or invalid
+                    if (e.currentTarget.src && e.currentTarget.src.endsWith('lyraDM.svg')) {
+                      e.currentTarget.src = lyraImage
+                    }
+                  }}
+                />
                 <h4>Lyra, tu asistente inteligente</h4>
                 <p>
                   Recibe recomendaciones, responde preguntas y obtén análisis en tiempo real para mejorar el rendimiento de tu negocio.

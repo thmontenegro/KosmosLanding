@@ -6,6 +6,7 @@ import Producto from './routes/Producto'
 import Lyra from './routes/Lyra'
 import SobreKOSMOS from './routes/SobreKOSMOS'
 import kosmosLogo from './assets/icons/Kosmos Logo.svg'
+import ThemeToggle from './components/ThemeToggle'
 import './App.css'
 
 const NAV_ITEMS = [
@@ -189,6 +190,9 @@ function App() {
       <header className="topbar">
         <div className="brand">
           <img src={kosmosLogo} alt="KOSMOS" className="brand-logo" />
+        </div>
+        <div style={{marginLeft: 'auto', marginRight: '1rem'}}>
+          <ThemeToggle />
         </div>
         <nav aria-label="Main navigation">
           <ul className="nav-links">

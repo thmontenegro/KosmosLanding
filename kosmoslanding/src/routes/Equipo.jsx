@@ -5,8 +5,8 @@ import mariangelesPhoto from '../assets/images/mariangeles.jpg'
 import mitchellPhoto from '../assets/images/mitchell.jpg'
 import pabloPhoto from '../assets/images/pablo.jpg'
 import thelmaPhoto from '../assets/images/thelma.png'
-import linkedinIcon from '../assets/icons/LinkedinIcon.svg'
-import mailIcon from '../assets/icons/mailIcon.svg'
+import linkedinIcon from '../assets/icons/LinkedinIcon.svg?raw'
+import mailIcon from '../assets/icons/mailIcon.svg?raw'
 import '../styles/Equipo.css'
 
 export default function Equipo() {
@@ -41,11 +41,11 @@ export default function Equipo() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: linkedinIcon }} />
                       <span>linkedin.com/in/thelma-montenegro</span>
                     </a>
                     <div className="equipo-link equipo-mail-link">
-                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mailIcon }} />
                       <span>thelmaamontenegro@gmail.com</span>
                     </div>
                   </div>
@@ -68,11 +68,11 @@ export default function Equipo() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: linkedinIcon }} />
                       <span>linkedin.com/in/alexa-hawkins</span>
                     </a>
                     <div className="equipo-link equipo-mail-link">
-                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mailIcon }} />
                       <span>halexamarim@gmail.com</span>
                     </div>
                   </div>
@@ -95,11 +95,11 @@ export default function Equipo() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: linkedinIcon }} />
                       <span>linkedin.com/in/cristhian-medal</span>
                     </a>
                     <div className="equipo-link equipo-mail-link">
-                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mailIcon }} />
                       <span>crist.medal@gmail.com</span>
                     </div>
                   </div>
@@ -122,11 +122,11 @@ export default function Equipo() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: linkedinIcon }} />
                       <span>linkedin.com/in/elisa-granizo</span>
                     </a>
                     <div className="equipo-link equipo-mail-link">
-                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mailIcon }} />
                       <span>elisagranizog@gmail.com</span>
                     </div>
                   </div>
@@ -155,11 +155,11 @@ export default function Equipo() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: linkedinIcon }} />
                       <span>linkedin.com/in/mariangelespizzi</span>
                     </a>
                     <div className="equipo-link equipo-mail-link">
-                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mailIcon }} />
                       <span>mariangelespizzi07@gmail.com</span>
                     </div>
                   </div>
@@ -182,11 +182,11 @@ export default function Equipo() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: linkedinIcon }} />
                       <span>linkedin.com/in/mitchellph</span>
                     </a>
                     <div className="equipo-link equipo-mail-link">
-                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mailIcon }} />
                       <span>michialex6@gmail.com</span>
                     </div>
                   </div>
@@ -209,11 +209,11 @@ export default function Equipo() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <img className="equipo-contact-icon" src={linkedinIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: linkedinIcon }} />
                       <span>linkedin.com/in/pablo-garcia</span>
                     </a>
                     <div className="equipo-link equipo-mail-link">
-                      <img className="equipo-contact-icon" src={mailIcon} alt="" aria-hidden="true" />
+                      <span className="equipo-contact-icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mailIcon }} />
                       <span>pablocesargp2005@gmail.com</span>
                     </div>
                   </div>

@@ -30,7 +30,8 @@ html {
 main > .precios-section,
 main > .lyra-section,
 main > .equipo-section,
-main > .sobre-kosmos-section {
+main > .sobre-kosmos-section,
+main > .producto-section {
   position: relative;
   border-top: none;
 }
@@ -38,7 +39,8 @@ main > .sobre-kosmos-section {
 main > .precios-section::before,
 main > .lyra-section::before,
 main > .equipo-section::before,
-main > .sobre-kosmos-section::before {
+main > .sobre-kosmos-section::before,
+main > .producto-section::before {
   content: '';
   position: absolute;
   top: 0;
@@ -55,7 +57,8 @@ main > .sobre-kosmos-section::before {
 main > .precios-section::after,
 main > .lyra-section::after,
 main > .equipo-section::after,
-main > .sobre-kosmos-section::after {
+main > .sobre-kosmos-section::after,
+main > .producto-section::after {
   content: '';
   position: absolute;
   top: 0;
@@ -107,7 +110,7 @@ main > .sobre-kosmos-section::after {
 .nav-links a {
   position: relative;
   display: inline-block;
-  color: #ffffff;
+  color: var(--nav-on-accent);
   text-decoration: none;
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: 1.3rem;
@@ -117,7 +120,7 @@ main > .sobre-kosmos-section::after {
 }
 
 .nav-links a:hover {
-  color: #ffffff;
+  color: var(--nav-on-accent);
   opacity: 0.96;
   transform: translateY(-4px);
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
@@ -147,8 +150,8 @@ main > .sobre-kosmos-section::after {
   position: relative;
   text-align: center;
   padding: 1.6rem 1rem 1.4rem;
-  color: #4b5563;
-  background: #fafcfc;
+  color: var(--muted);
+  background: var(--bg);
 }
 
 .footer::before {
@@ -199,6 +202,9 @@ main > .sobre-kosmos-section::after {
   main > .lyra-section::before,
   main > .equipo-section::before,
   main > .sobre-kosmos-section::before {
+    /* include producto for mobile too */
+    /* explicit listing keeps consistent width */
+    /* (producto handled by same rules) */
     width: min(96%, 1320px);
     background:
       linear-gradient(90deg, #000c78 0%, #00b99f 100%) left center / calc(50% - 20px) 1px no-repeat,
@@ -209,8 +215,83 @@ main > .sobre-kosmos-section::after {
   main > .lyra-section::after,
   main > .equipo-section::after,
   main > .sobre-kosmos-section::after {
+    /* include producto */
     width: 16px;
     height: 16px;
     background-size: 14px 14px;
   }
+}
+
+/* Dark-mode: make the divider between Inicio and Producto a gradient
+   and remove the white circular background from Kosmos bullets */
+[data-theme="dark"] main > .producto-section::before {
+  background:
+    linear-gradient(90deg, #000c78 0%, var(--brand) 100%) left center / calc(50% - 26px) 1px no-repeat,
+    linear-gradient(90deg, var(--brand) 0%, #000c78 100%) right center / calc(50% - 26px) 1px no-repeat;
+}
+
+[data-theme="dark"] main > .precios-section::after,
+[data-theme="dark"] main > .lyra-section::after,
+[data-theme="dark"] main > .equipo-section::after,
+[data-theme="dark"] main > .sobre-kosmos-section::after,
+[data-theme="dark"] main > .producto-section::after {
+  /* remove white fill so bullets don't have white background in dark */
+  background: transparent url('./assets/icons/KosmosBullet.svg') center / 18px 18px no-repeat;
+}
+
+[data-theme="dark"] main > .precios-section::after,
+[data-theme="dark"] main > .lyra-section::after,
+[data-theme="dark"] main > .equipo-section::after,
+[data-theme="dark"] main > .sobre-kosmos-section::after,
+[data-theme="dark"] main > .producto-section::after {
+  /* mobile size for dark bullets */
+  background: transparent url('./assets/icons/KosmosBullet.svg') center / 14px 14px no-repeat;
+}
+
+/* Ensure the divider between Inicio and Producto is a single continuous line */
+main > .producto-section::before {
+  background: linear-gradient(90deg, #000c78 0%, #00b99f 100%);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 900px) {
+  main > .producto-section::before {
+    background: linear-gradient(90deg, #000c78 0%, #00b99f 100%);
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+  }
+}
+
+/* Remove Kosmos bullet only for the Inicio → Producto divider (single line only) */
+main > .producto-section::after {
+  display: none !important;
+}
+
+@media (max-width: 900px) {
+  main > .producto-section::after {
+    display: none !important;
+  }
+}
+
+/* Remove the divider entirely for Inicio → Producto (both pseudo-elements)
+   keep other section dividers untouched */
+main > .producto-section::before,
+main > .producto-section::after {
+  display: none !important;
+  background: none !important;
+}
+
+@media (max-width: 900px) {
+  main > .producto-section::before,
+  main > .producto-section::after {
+    display: none !important;
+    background: none !important;
+  }
+}
+
+[data-theme="dark"] main > .producto-section::before,
+[data-theme="dark"] main > .producto-section::after {
+  display: none !important;
+  background: none !important;
 }

@@ -13,16 +13,19 @@
 
 .lyra-section h2 {
   margin: 0;
-  color: #000c78;
+  color: var(--brand);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1.02;
   letter-spacing: 0.03em;
 }
+.lyra-header h2 {
+  color: var(--brand);
+}
 
 .lyra-section h3 {
   margin: 0.9rem 0 0;
-  color: #011379;
+  color: var(--brand);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: clamp(1.4rem, 3vw, 2rem);
   line-height: 1.2;
@@ -31,10 +34,13 @@
 .lyra-section p {
   margin: 1.2rem auto 0;
   max-width: 58ch;
-  color: #060b2f;
+  color: var(--text);
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
   font-size: 1.16rem;
   line-height: 1.75;
+}
+.lyra-description {
+  color: var(--text);
 }
 
 .lyra-content-grid {
@@ -78,7 +84,7 @@
 
 .lyra-capabilities-block h4 {
   margin: 0 0 1.2rem;
-  color: #000c78;
+  color: var(--brand);
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: 1.5rem;
   line-height: 1.2;
@@ -89,7 +95,7 @@
   grid-template-columns: 1.95rem minmax(0, 1fr);
   align-items: start;
   gap: 0.8rem;
-  color: #060b2f;
+  color: var(--text);
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
   font-size: 1.14rem;
   line-height: 1.55;

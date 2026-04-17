@@ -8,6 +8,15 @@ import SobreKOSMOS from './routes/SobreKOSMOS'
 import kosmosLogo from './assets/icons/Kosmos Logo.svg'
 import './App.css'
 
+const NAV_ITEMS = [
+  { href: '#inicio', label: 'Inicio' },
+  { href: '#producto', label: 'Producto' },
+  { href: '#precios', label: 'Precios' },
+  { href: '#sobre-ia', label: 'Lyra' },
+  { href: '#equipo', label: 'Equipo' },
+  { href: '#sobre-kosmos', label: 'Sobre KOSMOS' },
+]
+
 function App() {
   const scrollToHash = (hash, behavior = 'smooth') => {
     if (hash === '#inicio') {
@@ -75,14 +84,54 @@ function App() {
     return () => window.removeEventListener('hashchange', handleHashChange)
   }, [])
 
-  const navItems = [
-    { href: '#inicio', label: 'Inicio' },
-    { href: '#producto', label: 'Producto' },
-    { href: '#precios', label: 'Precios' },
-    { href: '#sobre-ia', label: 'Lyra' },
-    { href: '#equipo', label: 'Equipo' },
-    { href: '#sobre-kosmos', label: 'Sobre KOSMOS' },
-  ]
+  useEffect(() => {
+    let ticking = false
+
+    const syncActiveSection = () => {
+      const topbar = document.querySelector('.topbar')
+      const topbarHeight = topbar?.offsetHeight ?? 0
+      const activationOffset = topbarHeight + 110
+      const scrollPosition = window.scrollY + activationOffset
+
+      let nextHash = NAV_ITEMS[0].href
+
+      NAV_ITEMS.forEach((item) => {
+        const section = document.querySelector(item.href)
+
+        if (!section) {
+          return
+        }
+
+        const sectionTop = section.offsetTop
+
+        if (scrollPosition >= sectionTop) {
+          nextHash = item.href
+        }
+      })
+
+      setActiveHash((currentHash) => (currentHash === nextHash ? currentHash : nextHash))
+
+      if (window.location.hash !== nextHash) {
+        window.history.replaceState(null, '', nextHash)
+      }
+
+      ticking = false
+    }
+
+    const handleScroll = () => {
+      if (ticking) {
+        return
+      }
+
+      ticking = true
+      window.requestAnimationFrame(syncActiveSection)
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    syncActiveSection()
+
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   return (
     <>
@@ -92,7 +141,7 @@ function App() {
         </div>
         <nav aria-label="Main navigation">
           <ul className="nav-links">
-            {navItems.map((item) => (
+            {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
@@ -120,7 +169,7 @@ function App() {
       </main>
 
       <footer className="footer">
-        <small>© {new Date().getFullYear()} KOSMOS</small>
+        <small>© 2026 Kosmic Team | Todos los derechos reservados</small>
       </footer>
     </>
   )

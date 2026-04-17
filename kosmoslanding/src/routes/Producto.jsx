@@ -51,75 +51,79 @@ export default function Producto() {
           </p>
         </header>
 
-        <div className="producto-features-heading">
-          <h3>Funcionalidades Principales</h3>
-        </div>
+        <div className="producto-main-layout">
+          <div className="producto-features-block">
+            <div className="producto-features-heading">
+              <h3>Funcionalidades Principales</h3>
+            </div>
 
-        <div className="producto-grid">
-          <article className="producto-card">
-            <img className="producto-card-icon producto-card-icon-svg" src={inventoryIcon} alt="Inventario" />
-            <h4>Gestión de Inventario</h4>
-            <p>
-              Controla tus productos en tiempo real, evita pérdidas y mantén niveles óptimos de stock sin complicaciones.
-            </p>
-          </article>
+            <div className="producto-grid">
+              <article className="producto-card">
+                <img className="producto-card-icon producto-card-icon-svg" src={inventoryIcon} alt="Inventario" />
+                <h4>Gestión de Inventario</h4>
+                <p>
+                  Controla tus productos en tiempo real, evita pérdidas y mantén niveles óptimos de stock sin complicaciones.
+                </p>
+              </article>
 
-          <article className="producto-card">
-            <img className="producto-card-icon producto-card-icon-svg" src={ventasIcon} alt="Ventas" />
-            <h4>Gestión de Ventas</h4>
-            <p>
-              Registra, visualiza y analiza tus ventas para entender el rendimiento de tu negocio y tomar mejores decisiones.
-            </p>
-          </article>
+              <article className="producto-card">
+                <img className="producto-card-icon producto-card-icon-svg" src={ventasIcon} alt="Ventas" />
+                <h4>Gestión de Ventas</h4>
+                <p>
+                  Registra, visualiza y analiza tus ventas para entender el rendimiento de tu negocio y tomar mejores decisiones.
+                </p>
+              </article>
 
-          <article className="producto-card">
-            <img className="producto-card-icon producto-card-icon-svg" src={financeIcon} alt="Control financiero" />
-            <h4>Control Financiero</h4>
-            <p>
-              Accede a información clara sobre ingresos, gastos y ganancias sin depender de procesos manuales o complejos.
-            </p>
-          </article>
+              <article className="producto-card">
+                <img className="producto-card-icon producto-card-icon-svg" src={financeIcon} alt="Control financiero" />
+                <h4>Control Financiero</h4>
+                <p>
+                  Accede a información clara sobre ingresos, gastos y ganancias sin depender de procesos manuales o complejos.
+                </p>
+              </article>
 
-          <article className="producto-card">
-            <img className="producto-card-icon producto-card-icon-lyra" src={lyraImage} alt="Lyra" />
-            <h4>Lyra, tu asistente inteligente</h4>
-            <p>
-              Recibe recomendaciones, responde preguntas y obtén análisis en tiempo real para mejorar el rendimiento de tu negocio.
-            </p>
-          </article>
-        </div>
-
-        <div className="producto-accordion-block">
-          <div className="producto-accordion-heading">
-            <h3>Aspectos Importantes</h3>
+              <article className="producto-card">
+                <img className="producto-card-icon producto-card-icon-lyra" src={lyraImage} alt="Lyra" />
+                <h4>Lyra, tu asistente inteligente</h4>
+                <p>
+                  Recibe recomendaciones, responde preguntas y obtén análisis en tiempo real para mejorar el rendimiento de tu negocio.
+                </p>
+              </article>
+            </div>
           </div>
 
-          <div className="producto-accordion-list">
-            {accordionItems.map((item) => {
-              const isOpen = openItem === item.id
+          <div className="producto-accordion-block">
+            <div className="producto-accordion-heading">
+              <h3>Aspectos Importantes</h3>
+            </div>
 
-              return (
-                <div
-                  key={item.id}
-                  className={`producto-accordion-item${isOpen ? ' is-open' : ''}`}
-                >
-                  <button
-                    type="button"
-                    className="producto-accordion-trigger"
-                    aria-expanded={isOpen}
-                    onClick={() => {
-                      setOpenItem((current) => (current === item.id ? null : item.id))
-                    }}
+            <div className="producto-accordion-list">
+              {accordionItems.map((item) => {
+                const isOpen = openItem === item.id
+
+                return (
+                  <div
+                    key={item.id}
+                    className={`producto-accordion-item${isOpen ? ' is-open' : ''}`}
                   >
-                    <span>{item.title}</span>
-                  </button>
+                    <button
+                      type="button"
+                      className="producto-accordion-trigger"
+                      aria-expanded={isOpen}
+                      onClick={() => {
+                        setOpenItem((current) => (current === item.id ? null : item.id))
+                      }}
+                    >
+                      <span>{item.title}</span>
+                    </button>
 
-                  <div className="producto-accordion-content">
-                    <p>{item.content}</p>
+                    <div className="producto-accordion-content">
+                      <p>{item.content}</p>
+                    </div>
                   </div>
-                </div>
-              )
-            })}
+                )
+              })}
+            </div>
           </div>
         </div>
       </div>

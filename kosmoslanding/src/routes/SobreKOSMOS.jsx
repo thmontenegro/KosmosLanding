@@ -1,7 +1,50 @@
+import { useRef, useState } from 'react'
 import lyraConstellationImage from '../assets/images/LyraConstelacion.png'
 import '../styles/SobreKOSMOS.css'
 
 export default function SobreKOSMOS() {
+  const lyraVisualRef = useRef(null)
+  const [isLyraGlowVisible, setIsLyraGlowVisible] = useState(false)
+
+  const updateLyraGlowPosition = (event) => {
+    const visualElement = lyraVisualRef.current
+
+    if (!visualElement) {
+      return
+    }
+
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const pointerX = ((event.clientX - bounds.left) / bounds.width) * 100
+    const pointerY = ((event.clientY - bounds.top) / bounds.height) * 100
+    const secondaryX = Math.min(100, Math.max(0, pointerX + 12))
+    const secondaryY = Math.min(100, Math.max(0, pointerY + 10))
+
+    visualElement.style.setProperty('--glow-x', `${pointerX}%`)
+    visualElement.style.setProperty('--glow-y', `${pointerY}%`)
+    visualElement.style.setProperty('--glow-x-secondary', `${secondaryX}%`)
+    visualElement.style.setProperty('--glow-y-secondary', `${secondaryY}%`)
+  }
+
+  const handleLyraPointerEnter = (event) => {
+    updateLyraGlowPosition(event)
+    setIsLyraGlowVisible(true)
+  }
+
+  const handleLyraPointerLeave = () => {
+    const visualElement = lyraVisualRef.current
+
+    setIsLyraGlowVisible(false)
+
+    if (!visualElement) {
+      return
+    }
+
+    visualElement.style.setProperty('--glow-x', '34%')
+    visualElement.style.setProperty('--glow-y', '28%')
+    visualElement.style.setProperty('--glow-x-secondary', '72%')
+    visualElement.style.setProperty('--glow-y-secondary', '70%')
+  }
+
   return (
     <section id="sobre-kosmos" className="sobre-kosmos-section">
       <div className="sobre-kosmos-shell">
@@ -45,11 +88,17 @@ export default function SobreKOSMOS() {
             </p>
           </div>
 
-          <div className="sobre-lyra-visual">
+          <div
+            ref={lyraVisualRef}
+            className={`sobre-lyra-visual${isLyraGlowVisible ? ' is-hovered' : ''}`}
+          >
             <img
               className="sobre-lyra-image"
               src={lyraConstellationImage}
               alt="Constelación Lyra"
+              onPointerEnter={handleLyraPointerEnter}
+              onPointerMove={updateLyraGlowPosition}
+              onPointerLeave={handleLyraPointerLeave}
             />
           </div>
         </div>

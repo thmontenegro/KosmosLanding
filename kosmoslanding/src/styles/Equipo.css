@@ -244,4 +244,9 @@
     transform: scale(1.2) translateX(0);
     transform-origin: center;
   }
+
+  /* Remove tint filter on mobile so icon color remains correct */
+  .equipo-mail-link .equipo-contact-icon {
+    filter: none !important;
+  }
 }

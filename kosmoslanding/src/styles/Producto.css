@@ -370,6 +370,11 @@
     font-size: 1.02rem;
     line-height: 1.68;
   }
+
+  /* Remove heavy SVG tinting on small screens to avoid color shifts */
+  .producto-card-icon-svg {
+    filter: none !important;
+  }
 }
 
 @media (max-width: 560px) {

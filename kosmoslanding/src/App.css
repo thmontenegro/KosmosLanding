@@ -12,42 +12,160 @@
   font-style: normal;
 }
 
-@font-face {
-  font-family: 'Space Grotesk SemiBold';
-  src: url('./assets/fonts/SpaceGrotesk-SemiBold.ttf') format('truetype');
-  font-weight: 600;
-  font-style: normal;
-}
-
 :root {
   --anchor-offset: 9.25rem;
 }
 
 html {
   scroll-padding-top: var(--anchor-offset);
-}
-html {
   scroll-behavior: smooth;
 }
-/* Prevent horizontal overflow (avoids dark stripe when zooming on mobile) */
+
+/* Prevent horizontal overflow (avoid layout gaps on mobile pinch-zoom) */
 html, body, #root {
   overflow-x: hidden;
 }
 
+/* Topbar: default sticky for small screens, fixed on desktop */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 74px;
+  padding: 1rem 2rem;
+  background: linear-gradient(90deg, #00b99f 0%, #000c78 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (min-width: 901px) {
+  .topbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 1.25rem 3rem;
+  }
+
+  main { margin-top: var(--anchor-offset); }
+}
+
+.brand { display: flex; align-items: center; flex: 0 0 auto; }
+.brand-logo { height: 60px; width: auto; }
+
+/* Center nav in the available space */
+.nav-wrapper { flex: 1 1 auto; display: flex; justify-content: center; }
+.nav-links { display: flex; gap: 2.5rem; align-items: center; margin: 0; padding: 0; }
+
+/* Nav layout: centered on desktop, compact on mobile */
+.nav-links { list-style: none; margin: 0; padding: 0; display: flex; gap: 2.5rem; align-items: center; }
+.nav-links a { color: var(--nav-on-accent); text-decoration: none; font-family: 'Space Grotesk Bold', Inter, system-ui; font-size: 1.15rem; padding: 0; }
+
+.topbar-controls { flex: 0 0 auto; display: flex; align-items: center; gap: 0.5rem; }
+.theme-toggle-inline { background: transparent; border: none; padding: 0; display: inline-flex; align-items: center; }
+.theme-toggle-inline .theme-icon svg { width: 28px; height: 28px; fill: #fff !important; transform: translateY(4px); }
+
+/* Mobile adjustments: keep desktop layout unchanged; overlay brand and controls at top corners
+   and place navigation as a single horizontal row at the bottom of the topbar. */
+@media (max-width: 900px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.75rem 1rem 3.2rem; /* bottom padding reserves space for nav row */
+    min-height: auto;
+    position: relative;
+  }
+
+  /* Logo: top-left */
+  .brand {
+    position: absolute;
+    left: 1rem;
+    top: 0.75rem;
+    transform: none;
+  }
+
+  /* Theme toggle: top-right */
+  .topbar-controls {
+    position: absolute;
+    right: 1rem;
+    top: 0.75rem;
+    margin-left: 0;
+  }
+
+  /* Navigation row: bottom of the topbar, single line */
+  .nav-wrapper {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0.5rem 0;
+  }
+
+  .nav-links {
+    gap: 1rem;
+    flex-wrap: nowrap;
+    justify-content: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .nav-links li { flex: 0 0 auto; }
+
+  .nav-links a {
+    font-size: 1rem;
+    padding: 0.45rem 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+  }
+}
+
+/* Simple hover/active underline */
+.nav-links a::after { content: ''; display: block; height: 2px; background: #fff; transform: scaleX(0); transform-origin: center; transition: transform .22s ease; }
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+/* Footer */
+.footer { position: relative; text-align:center; padding:1.6rem 1rem; color:var(--muted); background:var(--bg); }
+
+.footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  width: min(98%, 1320px);
+  height: 1px;
+  background: linear-gradient(90deg, #000c78 0%, #00b99f 100%);
+  pointer-events: none;
+}
+
+/* Section divider and bullet behavior kept minimal - keep other section styles in their own files */
+
+/* Dividers between main sections (thin gradient lines + Kosmos bullet center)
+   Exclude the Inicio → Producto divider (handled by hiding on producto) */
 main > .precios-section,
 main > .lyra-section,
 main > .equipo-section,
-main > .sobre-kosmos-section,
-main > .producto-section {
+main > .sobre-kosmos-section {
   position: relative;
-  border-top: none;
 }
 
 main > .precios-section::before,
 main > .lyra-section::before,
 main > .equipo-section::before,
-main > .sobre-kosmos-section::before,
-main > .producto-section::before {
+main > .sobre-kosmos-section::before {
   content: '';
   position: absolute;
   top: 0;
@@ -56,16 +174,15 @@ main > .producto-section::before {
   width: min(98%, 1320px);
   height: 1px;
   background:
-    linear-gradient(90deg, #000c78 0%, #00b99f 100%) left center / calc(50% - 26px) 1px no-repeat,
-    linear-gradient(90deg, #00b99f 0%, #000c78 100%) right center / calc(50% - 26px) 1px no-repeat;
+    linear-gradient(90deg, #000c78 0%, #00b99f 100%) left center / calc(50% - 18px) 1px no-repeat,
+    linear-gradient(90deg, #00b99f 0%, #000c78 100%) right center / calc(50% - 18px) 1px no-repeat;
   pointer-events: none;
 }
 
 main > .precios-section::after,
 main > .lyra-section::after,
 main > .equipo-section::after,
-main > .sobre-kosmos-section::after,
-main > .producto-section::after {
+main > .sobre-kosmos-section::after {
   content: '';
   position: absolute;
   top: 0;
@@ -78,376 +195,37 @@ main > .producto-section::after {
   pointer-events: none;
 }
 
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 122px;
-  padding: 1.6rem 3rem;
-  background: linear-gradient(90deg, #00b99f 0%, #000c78 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+/* Hide divider for the Producto section (no Inicio→Producto divider) */
+main > .producto-section::before,
+main > .producto-section::after {
+  display: none !important;
 }
 
-/* Ensure topbar spans viewport width and stays fixed when user zooms */
-.topbar {
-  width: 100vw;
-  left: 0;
-  box-sizing: border-box;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  overflow: visible;
-}
-
-.brand-logo {
-  display: block;
-  height: 60px;
-  width: auto;
-  transform: scale(1.28);
-  transform-origin: left center;
-}
-
-.nav-links {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  align-items: center;
-  gap: 2.5rem;
-}
-
-/* Topbar row: brand left, controls (theme) right */
-.topbar-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-}
-
-.topbar-controls {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.nav-links a {
-  position: relative;
-  display: inline-block;
-  color: var(--nav-on-accent);
-  text-decoration: none;
-  font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
-  font-size: 1.3rem;
-  letter-spacing: 0.02em;
-  padding: 0;
-  transition: transform 0.22s ease, filter 0.22s ease, opacity 0.22s ease;
-}
-
-  /* Theme toggle inline button styles */
-  .theme-toggle-inline {
-    margin-left: 2rem;
-    background: transparent;
-    border: none;
-    padding: 0;
-    display: inline-flex;
-    align-items: center;
-  }
-
-  .theme-toggle-inline .theme-icon {
-    display: inline-block;
-    line-height: 0;
-  }
-
-  .theme-toggle-inline .theme-icon svg {
-    width: 32px;
-    height: 32px;
-    display: block;
-    fill: #ffffff !important;
-    transform: translateY(6px);
-  }
-
-.nav-links a:hover {
-  color: var(--nav-on-accent);
-  opacity: 0.96;
-  transform: translateY(-4px);
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
-}
-
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -0.18rem;
-  width: 100%;
-  height: 2px;
-  background: #ffffff;
-  border-radius: 999px;
-  transform: scaleX(0);
-  transform-origin: center;
-  opacity: 0;
-  transition: transform 0.22s ease, opacity 0.22s ease;
-}
-
-.nav-links a.active::after {
-  transform: scaleX(1);
-  opacity: 1;
-}
-
-.footer {
-  position: relative;
-  text-align: center;
-  padding: 1.6rem 1rem 1.4rem;
-  color: var(--muted);
-  background: var(--bg);
-}
-
-.footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, #000c78 0%, #00b99f 100%);
-}
-
-.footer small {
-  display: inline-block;
-  font-family: 'Space Grotesk SemiBold', Inter, system-ui, sans-serif;
-  font-size: 1rem;
-  letter-spacing: 0.01em;
+/* Dark mode tweaks: remove white bullet fill and scale bullet down on small screens */
+[data-theme="dark"] main > .precios-section::after,
+[data-theme="dark"] main > .lyra-section::after,
+[data-theme="dark"] main > .equipo-section::after,
+[data-theme="dark"] main > .sobre-kosmos-section::after {
+  background: transparent url('./assets/icons/KosmosBullet.svg') center / 14px 14px no-repeat;
 }
 
 @media (max-width: 900px) {
-  :root {
-    --anchor-offset: 10.5rem;
-  }
-
-  .topbar {
-    flex-direction: column;
-    gap: 1rem;
-    min-height: 132px;
-    padding: 1.25rem;
-  }
-
-  /* On small screens: logo row with theme icon on right, nav below in single centered line */
-  .topbar-row {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-  }
-
-  .topbar-controls {
-    margin-left: auto;
-  }
-
-  .nav-links {
-    width: 100%;
-    justify-content: center;
-    gap: 1.05rem;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 0.35rem 0;
-  }
-
-  .nav-links li {
-    white-space: nowrap;
-  }
-
-  .nav-links {
-    flex-wrap: nowrap;
-  }
-
-  .brand-logo {
-    height: 56px;
-    transform: scale(1.18);
-  }
-
-  .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.4rem;
-    gap: 1.6rem;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .nav-links a {
-    font-size: 1.1rem;
-  }
-
-  /* Mobile: larger tap targets and spacing for nav links */
-  .nav-links a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.6rem 0.9rem;
-    min-height: 44px;
-    border-radius: 0.6rem;
-    -webkit-tap-highlight-color: rgba(255,255,255,0.06);
-  }
-
   main > .precios-section::before,
   main > .lyra-section::before,
   main > .equipo-section::before,
   main > .sobre-kosmos-section::before {
-    /* include producto for mobile too */
-    /* explicit listing keeps consistent width */
-    /* (producto handled by same rules) */
-    width: min(96%, 1320px);
+    width: min(96%, 960px);
     background:
-      linear-gradient(90deg, #000c78 0%, #00b99f 100%) left center / calc(50% - 20px) 1px no-repeat,
-      linear-gradient(90deg, #00b99f 0%, #000c78 100%) right center / calc(50% - 20px) 1px no-repeat;
+      linear-gradient(90deg, #000c78 0%, #00b99f 100%) left center / calc(50% - 12px) 1px no-repeat,
+      linear-gradient(90deg, #00b99f 0%, #000c78 100%) right center / calc(50% - 12px) 1px no-repeat;
   }
 
   main > .precios-section::after,
   main > .lyra-section::after,
   main > .equipo-section::after,
   main > .sobre-kosmos-section::after {
-    /* include producto */
     width: 16px;
     height: 16px;
     background-size: 14px 14px;
-  }
-}
-
-/* Dark-mode: make the divider between Inicio and Producto a gradient
-   and remove the white circular background from Kosmos bullets */
-[data-theme="dark"] main > .producto-section::before {
-  background:
-    linear-gradient(90deg, #000c78 0%, var(--brand) 100%) left center / calc(50% - 26px) 1px no-repeat,
-    linear-gradient(90deg, var(--brand) 0%, #000c78 100%) right center / calc(50% - 26px) 1px no-repeat;
-}
-
-[data-theme="dark"] main > .precios-section::after,
-[data-theme="dark"] main > .lyra-section::after,
-[data-theme="dark"] main > .equipo-section::after,
-[data-theme="dark"] main > .sobre-kosmos-section::after,
-[data-theme="dark"] main > .producto-section::after {
-  /* remove white fill so bullets don't have white background in dark */
-  background: transparent url('./assets/icons/KosmosBullet.svg') center / 18px 18px no-repeat;
-}
-
-[data-theme="dark"] main > .precios-section::after,
-[data-theme="dark"] main > .lyra-section::after,
-[data-theme="dark"] main > .equipo-section::after,
-[data-theme="dark"] main > .sobre-kosmos-section::after,
-[data-theme="dark"] main > .producto-section::after {
-  /* mobile size for dark bullets */
-  background: transparent url('./assets/icons/KosmosBullet.svg') center / 14px 14px no-repeat;
-}
-
-/* Ensure the divider between Inicio and Producto is a single continuous line */
-main > .producto-section::before {
-  background: linear-gradient(90deg, #000c78 0%, #00b99f 100%);
-  background-size: 100% 1px;
-  background-repeat: no-repeat;
-}
-
-@media (max-width: 900px) {
-  main > .producto-section::before {
-    background: linear-gradient(90deg, #000c78 0%, #00b99f 100%);
-    background-size: 100% 1px;
-    background-repeat: no-repeat;
-  }
-}
-
-/* Remove Kosmos bullet only for the Inicio → Producto divider (single line only) */
-main > .producto-section::after {
-  display: none !important;
-}
-
-@media (max-width: 900px) {
-  main > .producto-section::after {
-    display: none !important;
-  }
-}
-
-/* Remove the divider entirely for Inicio → Producto (both pseudo-elements)
-   keep other section dividers untouched */
-main > .producto-section::before,
-main > .producto-section::after {
-  display: none !important;
-  background: none !important;
-}
-
-@media (max-width: 900px) {
-  main > .producto-section::before,
-  main > .producto-section::after {
-    display: none !important;
-    background: none !important;
-  }
-}
-
-[data-theme="dark"] main > .producto-section::before,
-[data-theme="dark"] main > .producto-section::after {
-  display: none !important;
-  background: none !important;
-}
-
-/* Mobile: standard centered layout for all main sections */
-@media (max-width: 900px) {
-  .hero-panel,
-  .producto-shell,
-  .precios-shell,
-  .lyra-shell,
-  .equipo-shell,
-  .sobre-kosmos-shell {
-    padding-left: 1rem !important;
-    padding-right: 1rem !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    max-width: 960px !important;
-  }
-
-  /* Center common headings and paragraph content for a consistent mobile rhythm */
-  .hero-copy,
-  .hero-copy-main,
-  .hero-copy-footer,
-  .hero-title,
-  .hero-subtitle,
-  .producto-header,
-  .producto-header p,
-  .producto-features-heading,
-  .producto-accordion-heading,
-  .equipo-header {
-    text-align: center !important;
-  }
-
-  /* Grid items center and cards align to center */
-  .producto-grid,
-  .equipo-grid {
-    justify-items: center !important;
-  }
-
-  .producto-card {
-    margin-left: auto !important;
-    margin-right: auto !important;
-  }
-
-  .equipo-member {
-    /* restore stacked avatar + left-aligned info on mobile */
-    grid-template-columns: 5.6rem minmax(0, 1fr) !important;
-    text-align: left !important;
-    justify-items: start !important;
-    align-items: start !important;
-  }
-
-  /* ensure contact links are left-aligned within team cards */
-  .equipo-contact-links,
-  .equipo-link {
-    justify-content: flex-start !important;
-    margin-left: 0 !important;
   }
 }

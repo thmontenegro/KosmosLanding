@@ -187,20 +187,42 @@ function App() {
     }
   }, [])
 
+  // Keep CSS variable --anchor-offset synced with the real topbar height
+  useEffect(() => {
+    const setAnchorOffset = () => {
+      const topbar = document.querySelector('.topbar')
+      const h = topbar?.offsetHeight ?? 0
+      document.documentElement.style.setProperty('--anchor-offset', `${h}px`)
+    }
+
+    setAnchorOffset()
+    window.addEventListener('resize', setAnchorOffset)
+
+    let ro
+    try {
+      ro = new ResizeObserver(setAnchorOffset)
+      const tb = document.querySelector('.topbar')
+      if (tb) ro.observe(tb)
+    } catch (e) {
+      // ResizeObserver may not be available in some environments — fall back to resize event only
+    }
+
+    return () => {
+      window.removeEventListener('resize', setAnchorOffset)
+      if (ro) ro.disconnect()
+    }
+  }, [])
+
   return (
     <>
       <header className="topbar">
-        <div className="topbar-row">
-          <div className="brand">
-            <img src={kosmosLogo} alt="KOSMOS" className="brand-logo" />
-          </div>
-          <div className="topbar-controls">
-            <InlineThemeToggle />
-          </div>
+        <div className="brand">
+          <img src={kosmosLogo} alt="KOSMOS" className="brand-logo" />
         </div>
 
-        <nav aria-label="Main navigation">
-          <ul className="nav-links">
+        <div className="nav-wrapper">
+          <nav aria-label="Main navigation">
+            <ul className="nav-links">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
@@ -215,8 +237,13 @@ function App() {
                 </a>
               </li>
             ))}
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        </div>
+
+        <div className="topbar-controls">
+          <InlineThemeToggle />
+        </div>
       </header>
 
       <main>

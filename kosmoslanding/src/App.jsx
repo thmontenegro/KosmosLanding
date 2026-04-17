@@ -190,10 +190,15 @@ function App() {
   return (
     <>
       <header className="topbar">
-        <div className="brand">
-          <img src={kosmosLogo} alt="KOSMOS" className="brand-logo" />
+        <div className="topbar-row">
+          <div className="brand">
+            <img src={kosmosLogo} alt="KOSMOS" className="brand-logo" />
+          </div>
+          <div className="topbar-controls">
+            <InlineThemeToggle />
+          </div>
         </div>
-        <div style={{marginLeft: 'auto', marginRight: '1rem'}} />
+
         <nav aria-label="Main navigation">
           <ul className="nav-links">
             {NAV_ITEMS.map((item) => (
@@ -205,11 +210,9 @@ function App() {
                     event.preventDefault()
                     handleAnchorNavigation(item.href)
                   }}
-                  >
+                >
                   {item.label}
                 </a>
-                {/* place theme icons next to the KOSMOS nav item */}
-                {item.href === '#sobre-kosmos' ? <InlineThemeToggle /> : null}
               </li>
             ))}
           </ul>

@@ -482,6 +482,20 @@
     margin-bottom: 1rem;
   }
 
+  /* Ensure CTA text centers on mobile and has proper tap target */
+  .hero-actions .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.95rem 1rem;
+  }
+
+  .cta-label {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
   /* Remove heavy icon tinting on small screens to preserve original SVG colors */
   .hero-block-icon {
     filter: none !important;

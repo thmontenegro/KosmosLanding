@@ -29,6 +29,10 @@ html {
 html {
   scroll-behavior: smooth;
 }
+/* Prevent horizontal overflow (avoids dark stripe when zooming on mobile) */
+html, body, #root {
+  overflow-x: hidden;
+}
 
 main > .precios-section,
 main > .lyra-section,
@@ -87,6 +91,13 @@ main > .producto-section::after {
   border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 }
 
+/* Ensure topbar spans viewport width and stays fixed when user zooms */
+.topbar {
+  width: 100vw;
+  left: 0;
+  box-sizing: border-box;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -108,6 +119,20 @@ main > .producto-section::after {
   display: flex;
   align-items: center;
   gap: 2.5rem;
+}
+
+/* Topbar row: brand left, controls (theme) right */
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .nav-links a {
@@ -207,6 +232,41 @@ main > .producto-section::after {
     gap: 1rem;
     min-height: 132px;
     padding: 1.25rem;
+  }
+
+  /* On small screens: logo row with theme icon on right, nav below in single centered line */
+  .topbar-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+  }
+
+  .topbar-controls {
+    margin-left: auto;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 1.05rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.35rem 0;
+  }
+
+  .nav-links li {
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    flex-wrap: nowrap;
   }
 
   .brand-logo {

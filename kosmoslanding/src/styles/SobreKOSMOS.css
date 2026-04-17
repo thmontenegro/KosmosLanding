@@ -132,6 +132,7 @@
   --glow-y-secondary: 70%;
   position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 360px;
@@ -142,28 +143,28 @@
   content: '';
   position: absolute;
   border-radius: 999px;
-  filter: blur(32px);
+  filter: blur(24px);
   pointer-events: none;
   opacity: 0;
 }
 
 .sobre-lyra-visual::before {
-  width: 220px;
-  height: 220px;
+  width: 200px;
+  height: 200px;
   top: var(--glow-y);
   left: var(--glow-x);
   transform: translate(-50%, -50%) scale(0.88);
-  background: radial-gradient(circle, rgba(64, 232, 195, 0.24) 0%, rgba(64, 232, 195, 0.12) 34%, rgba(64, 232, 195, 0) 72%);
+  background: radial-gradient(circle, rgba(92, 244, 211, 0.24) 0%, rgba(92, 244, 211, 0.1) 32%, rgba(92, 244, 211, 0) 66%);
   transition: top 0.34s ease, left 0.34s ease, transform 0.34s ease, opacity 0.24s ease;
 }
 
 .sobre-lyra-visual::after {
-  width: 260px;
-  height: 260px;
+  width: 228px;
+  height: 228px;
   top: var(--glow-y-secondary);
   left: var(--glow-x-secondary);
   transform: translate(-50%, -50%) scale(0.9);
-  background: radial-gradient(circle, rgba(54, 90, 255, 0.22) 0%, rgba(54, 90, 255, 0.1) 36%, rgba(54, 90, 255, 0) 74%);
+  background: radial-gradient(circle, rgba(92, 122, 255, 0.22) 0%, rgba(92, 122, 255, 0.09) 34%, rgba(92, 122, 255, 0) 68%);
   transition: top 0.4s ease, left 0.4s ease, transform 0.4s ease, opacity 0.24s ease;
 }
 
@@ -172,10 +173,7 @@
   opacity: 1;
 }
 
-.sobre-lyra-visual.is-hovered::before {
-  transform: translate(-50%, -50%) scale(1);
-}
-
+.sobre-lyra-visual.is-hovered::before,
 .sobre-lyra-visual.is-hovered::after {
   transform: translate(-50%, -50%) scale(1);
 }
@@ -188,6 +186,17 @@
   height: auto;
   object-fit: contain;
   cursor: pointer;
+}
+
+.sobre-lyra-caption {
+  position: relative;
+  z-index: 1;
+  margin: 0.75rem 0 0;
+  color: rgba(6, 11, 47, 0.7);
+  font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
 }
 
 @media (max-width: 900px) {
@@ -252,12 +261,17 @@
   }
 
   .sobre-lyra-visual::before {
+    width: 150px;
+    height: 150px;
+  }
+
+  .sobre-lyra-visual::after {
     width: 170px;
     height: 170px;
   }
 
-  .sobre-lyra-visual::after {
-    width: 190px;
-    height: 190px;
+  .sobre-lyra-caption {
+    margin-top: 0.6rem;
+    font-size: 0.82rem;
   }
 }

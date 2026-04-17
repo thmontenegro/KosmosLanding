@@ -100,6 +100,7 @@ export default function SobreKOSMOS() {
               onPointerMove={updateLyraGlowPosition}
               onPointerLeave={handleLyraPointerLeave}
             />
+            <p className="sobre-lyra-caption">Constelación de Lyra</p>
           </div>
         </div>
       </div>

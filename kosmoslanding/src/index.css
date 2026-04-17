@@ -27,4 +27,11 @@ body,
 body {
   background: #fafcfc;
   color: #111827;
+  overflow-x: hidden;
+}
+
+@media (min-width: 1024px) {
+  #root {
+    zoom: 0.8;
+  }
 }

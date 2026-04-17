@@ -422,5 +422,8 @@
   /* Remove heavy icon tinting on small screens to preserve original SVG colors */
   .hero-block-icon {
     filter: none !important;
+    backface-visibility: hidden;
+    -webkit-transform: translateZ(0);
+    image-rendering: -webkit-optimize-contrast;
   }
 }

@@ -6,7 +6,9 @@ import Producto from './routes/Producto'
 import Lyra from './routes/Lyra'
 import SobreKOSMOS from './routes/SobreKOSMOS'
 import kosmosLogo from './assets/icons/Kosmos Logo.svg'
-import ThemeToggle from './components/ThemeToggle'
+import lightModeSvg from './assets/icons/lightMode.svg?raw'
+import darkModeSvg from './assets/icons/darkMode.svg?raw'
+import useTheme from './hooks/useTheme'
 import './App.css'
 
 const NAV_ITEMS = [
@@ -191,9 +193,7 @@ function App() {
         <div className="brand">
           <img src={kosmosLogo} alt="KOSMOS" className="brand-logo" />
         </div>
-        <div style={{marginLeft: 'auto', marginRight: '1rem'}}>
-          <ThemeToggle />
-        </div>
+        <div style={{marginLeft: 'auto', marginRight: '1rem'}} />
         <nav aria-label="Main navigation">
           <ul className="nav-links">
             {NAV_ITEMS.map((item) => (
@@ -205,9 +205,11 @@ function App() {
                     event.preventDefault()
                     handleAnchorNavigation(item.href)
                   }}
-                >
+                  >
                   {item.label}
                 </a>
+                {/* place theme icons next to the KOSMOS nav item */}
+                {item.href === '#sobre-kosmos' ? <InlineThemeToggle /> : null}
               </li>
             ))}
           </ul>
@@ -231,3 +233,29 @@ function App() {
 }
 
 export default App
+
+function InlineThemeToggle() {
+  const [theme, setTheme] = useTheme()
+  return (
+    <button
+      aria-pressed={theme === 'dark'}
+      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      className="theme-toggle-inline"
+      style={{
+        background: 'transparent',
+        border: 'none',
+        cursor: 'pointer',
+        marginLeft: '2rem',
+        padding: 0,
+        display: 'inline-flex',
+        alignItems: 'center',
+      }}
+    >
+      <span
+        className="theme-icon"
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: theme === 'dark' ? darkModeSvg : lightModeSvg }}
+      />
+    </button>
+  )
+}

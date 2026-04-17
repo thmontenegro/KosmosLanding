@@ -119,6 +119,29 @@ main > .producto-section::after {
   transition: transform 0.22s ease, filter 0.22s ease, opacity 0.22s ease;
 }
 
+  /* Theme toggle inline button styles */
+  .theme-toggle-inline {
+    margin-left: 2rem;
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .theme-toggle-inline .theme-icon {
+    display: inline-block;
+    line-height: 0;
+  }
+
+  .theme-toggle-inline .theme-icon svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+    fill: #ffffff !important;
+    transform: translateY(6px);
+  }
+
 .nav-links a:hover {
   color: var(--nav-on-accent);
   opacity: 0.96;
@@ -294,4 +317,60 @@ main > .producto-section::after {
 [data-theme="dark"] main > .producto-section::after {
   display: none !important;
   background: none !important;
+}
+
+/* Mobile: standard centered layout for all main sections */
+@media (max-width: 900px) {
+  .hero-panel,
+  .producto-shell,
+  .precios-shell,
+  .lyra-shell,
+  .equipo-shell,
+  .sobre-kosmos-shell {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 960px !important;
+  }
+
+  /* Center common headings and paragraph content for a consistent mobile rhythm */
+  .hero-copy,
+  .hero-copy-main,
+  .hero-copy-footer,
+  .hero-title,
+  .hero-subtitle,
+  .producto-header,
+  .producto-header p,
+  .producto-features-heading,
+  .producto-accordion-heading,
+  .equipo-header {
+    text-align: center !important;
+  }
+
+  /* Grid items center and cards align to center */
+  .producto-grid,
+  .equipo-grid {
+    justify-items: center !important;
+  }
+
+  .producto-card {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .equipo-member {
+    /* restore stacked avatar + left-aligned info on mobile */
+    grid-template-columns: 5.6rem minmax(0, 1fr) !important;
+    text-align: left !important;
+    justify-items: start !important;
+    align-items: start !important;
+  }
+
+  /* ensure contact links are left-aligned within team cards */
+  .equipo-contact-links,
+  .equipo-link {
+    justify-content: flex-start !important;
+    margin-left: 0 !important;
+  }
 }

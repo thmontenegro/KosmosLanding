@@ -26,6 +26,9 @@
 html {
   scroll-padding-top: var(--anchor-offset);
 }
+html {
+  scroll-behavior: smooth;
+}
 
 main > .precios-section,
 main > .lyra-section,
@@ -215,10 +218,24 @@ main > .producto-section::after {
     flex-wrap: wrap;
     justify-content: center;
     gap: 1.4rem;
+    gap: 1.6rem;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .nav-links a {
     font-size: 1.1rem;
+  }
+
+  /* Mobile: larger tap targets and spacing for nav links */
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 0.9rem;
+    min-height: 44px;
+    border-radius: 0.6rem;
+    -webkit-tap-highlight-color: rgba(255,255,255,0.06);
   }
 
   main > .precios-section::before,

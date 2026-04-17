@@ -247,7 +247,11 @@
   display: block;
   align-self: start;
   object-fit: contain;
-  filter: brightness(0) saturate(100%) invert(8%) sepia(93%) saturate(5735%) hue-rotate(235deg) brightness(72%) contrast(132%);
+  /* keep SVG color as authored and avoid heavy filters that blur/tint */
+  filter: none !important;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  image-rendering: -webkit-optimize-contrast;
 }
 
 /* Aumentar y mover ligeramente a la izquierda los iconos de Problema y Solución */

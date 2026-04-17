@@ -216,15 +216,21 @@ function App() {
   return (
     <>
       <header className="topbar">
-        <div className="brand">
-          <img src={kosmosLogo} alt="KOSMOS" className="brand-logo" />
+        <div className="topbar-top">
+          <div className="brand">
+            <img src={kosmosLogo} alt="KOSMOS" className="brand-logo" />
+          </div>
+
+          <div className="topbar-controls">
+            <InlineThemeToggle />
+          </div>
         </div>
 
         <div className="nav-wrapper">
           <nav aria-label="Main navigation">
             <ul className="nav-links">
             {NAV_ITEMS.map((item) => (
-              <li key={item.href}>
+              <li key={item.href} className={item.href === '#sobre-kosmos' ? 'kosmos-item' : ''}>
                 <a
                   href={item.href}
                   className={activeHash === item.href ? 'active' : ''}
@@ -235,14 +241,15 @@ function App() {
                 >
                   {item.label}
                 </a>
+                {item.href === '#sobre-kosmos' ? (
+                  <span className="theme-inline-desktop" aria-hidden="true">
+                    <InlineThemeToggle />
+                  </span>
+                ) : null}
               </li>
             ))}
             </ul>
           </nav>
-        </div>
-
-        <div className="topbar-controls">
-          <InlineThemeToggle />
         </div>
       </header>
 

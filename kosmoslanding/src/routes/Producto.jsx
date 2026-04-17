@@ -25,6 +25,12 @@ export default function Producto() {
         'Los datos de tu negocio están protegidos y almacenados de forma segura. Kosmos no utiliza tu información para entrenar modelos de inteligencia artificial ni compartirla con terceros. Toda la información es privada y está destinada exclusivamente para el uso del propietario del negocio.',
     },
     {
+      id: 'proveedores',
+      title: 'Gestión de Proveedores',
+      content:
+        'Kosmos permite registrar y gestionar la información de tus proveedores dentro de la plataforma. Facilitando las relaciones comerciales.',
+    },
+    {
       id: 'equipo',
       title: 'Gestión de Equipo',
       content:

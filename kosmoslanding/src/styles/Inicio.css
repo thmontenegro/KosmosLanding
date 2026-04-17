@@ -377,6 +377,40 @@
     transform: none;
   }
 
+  /* Mobile: center the blue hero panel and the "Solución" block stacked vertically */
+  .hero-copy {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 720px;
+  }
+
+  .hero-highlights {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-block {
+    width: 100%;
+    max-width: 720px;
+  }
+
+  .hero-block-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-block-section-solution {
+    order: 2;
+    margin-top: 0.5rem;
+    justify-content: center;
+  }
+
+  .hero-block-section-problem {
+    order: 1;
+  }
+
   .hero-highlights-title {
     padding: 1.95rem 1.15rem 0;
     font-size: 1.35rem;

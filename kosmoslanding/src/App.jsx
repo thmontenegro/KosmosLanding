@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Equipo from './routes/Equipo'
 import Inicio from './routes/Inicio'
 import Precios from './routes/Precios'
@@ -14,12 +14,24 @@ const NAV_ITEMS = [
   { href: '#precios', label: 'Precios' },
   { href: '#sobre-ia', label: 'Lyra' },
   { href: '#equipo', label: 'Equipo' },
-  { href: '#sobre-kosmos', label: 'Sobre KOSMOS' },
+  { href: '#sobre-kosmos', label: 'KOSMOS' },
 ]
 
 function App() {
-  const navLinksRef = useRef(null)
-  const navItemRefs = useRef({})
+  const isNavigatingRef = useRef(false)
+  const navigationTargetRef = useRef(null)
+  const navigationTimeoutRef = useRef(null)
+
+  const finishNavigation = () => {
+    if (navigationTimeoutRef.current) {
+      window.clearTimeout(navigationTimeoutRef.current)
+    }
+
+    navigationTimeoutRef.current = window.setTimeout(() => {
+      isNavigatingRef.current = false
+    }, 650)
+  }
+
   const scrollToHash = (hash, behavior = 'smooth') => {
     if (hash === '#inicio') {
       window.scrollTo({
@@ -52,14 +64,12 @@ function App() {
   const alignHashSection = (hash, behavior = 'smooth') => {
     requestAnimationFrame(() => {
       scrollToHash(hash, behavior)
-
-      window.setTimeout(() => {
-        scrollToHash(hash, 'auto')
-      }, 220)
     })
   }
 
   const handleAnchorNavigation = (hash) => {
+    isNavigatingRef.current = true
+    navigationTargetRef.current = hash.replace('#', '')
     setActiveHash(hash)
 
     if (window.location.hash !== hash) {
@@ -67,108 +77,112 @@ function App() {
     }
 
     alignHashSection(hash)
+    finishNavigation()
   }
 
   const [activeHash, setActiveHash] = useState(window.location.hash || '#inicio')
-  const [navIndicatorStyle, setNavIndicatorStyle] = useState({
-    width: 0,
-    transform: 'translateX(0px)',
-    opacity: 0,
-  })
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+
+    const topbar = document.querySelector('.topbar')
+    const topbarHeight = topbar?.offsetHeight ?? 0
+
+    const obsMarginTop = -(topbarHeight + 8)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // If user is navigating via click, prioritize the navigation target
+        if (isNavigatingRef.current && navigationTargetRef.current) {
+          const targetId = navigationTargetRef.current
+          const match = entries.find((e) => e.target && e.target.id === targetId && e.isIntersecting)
+          if (match) {
+            const id = `#${targetId}`
+            setActiveHash((current) => {
+              if (current !== id) {
+                if (window.location.hash !== id) {
+                  window.history.replaceState(null, '', id)
+                }
+                return id
+              }
+              return current
+            })
+            // clear the intended navigation target and finish navigation
+            navigationTargetRef.current = null
+            finishNavigation()
+            return
+          }
+          // otherwise ignore observer while navigating
+          return
+        }
+
+        const visible = entries.filter((e) => e.isIntersecting && e.target)
+        if (visible.length === 0) return
+
+        const offset = topbarHeight + 8
+        let best = null
+        let bestDist = Infinity
+
+        visible.forEach((entry) => {
+          const top = entry.boundingClientRect.top
+          const dist = Math.abs(top - offset)
+          if (dist < bestDist) {
+            bestDist = dist
+            best = entry
+          }
+        })
+
+        if (best && best.target && best.target.id) {
+          const id = `#${best.target.id}`
+          setActiveHash((current) => {
+            if (current !== id) {
+              if (window.location.hash !== id) {
+                window.history.replaceState(null, '', id)
+              }
+              return id
+            }
+            return current
+          })
+        }
+      },
+      {
+        root: null,
+        rootMargin: `${obsMarginTop}px 0px -40% 0px`,
+        threshold: 0.01,
+      },
+    )
+
+    const observed = []
+    NAV_ITEMS.forEach((item) => {
+      const section = document.querySelector(item.href)
+      if (!section) return
+      const target = section.querySelector('h2') || section
+      if (target && target.id) {
+        observer.observe(target)
+        observed.push(target)
+      } else if (target) {
+        // ensure target has an id for consistent hash behavior
+        target.id = item.href.replace('#', '')
+        observer.observe(target)
+        observed.push(target)
+      }
+    })
+
     const handleHashChange = () => {
       const nextHash = window.location.hash || '#inicio'
-
       setActiveHash(nextHash)
       alignHashSection(nextHash)
     }
 
     window.addEventListener('hashchange', handleHashChange)
 
-    alignHashSection(window.location.hash || '#inicio', 'auto')
-
-    return () => window.removeEventListener('hashchange', handleHashChange)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('hashchange', handleHashChange)
+    }
   }, [])
-
-  useEffect(() => {
-    let ticking = false
-
-    const syncActiveSection = () => {
-      const topbar = document.querySelector('.topbar')
-      const topbarHeight = topbar?.offsetHeight ?? 0
-      const activationOffset = topbarHeight + 110
-      const scrollPosition = window.scrollY + activationOffset
-
-      let nextHash = NAV_ITEMS[0].href
-
-      NAV_ITEMS.forEach((item) => {
-        const section = document.querySelector(item.href)
-
-        if (!section) {
-          return
-        }
-
-        const sectionTop = section.offsetTop
-
-        if (scrollPosition >= sectionTop) {
-          nextHash = item.href
-        }
-      })
-
-      setActiveHash((currentHash) => (currentHash === nextHash ? currentHash : nextHash))
-
-      if (window.location.hash !== nextHash) {
-        window.history.replaceState(null, '', nextHash)
-      }
-
-      ticking = false
-    }
-
-    const handleScroll = () => {
-      if (ticking) {
-        return
-      }
-
-      ticking = true
-      window.requestAnimationFrame(syncActiveSection)
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    syncActiveSection()
-
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  useLayoutEffect(() => {
-    const updateNavIndicator = () => {
-      const navElement = navLinksRef.current
-      const activeLink = navItemRefs.current[activeHash]
-
-      if (!navElement || !activeLink) {
-        setNavIndicatorStyle((currentStyle) => ({
-          ...currentStyle,
-          opacity: 0,
-        }))
-        return
-      }
-
-      const navBounds = navElement.getBoundingClientRect()
-      const linkBounds = activeLink.getBoundingClientRect()
-      const offsetX = linkBounds.left - navBounds.left
-
-      setNavIndicatorStyle({
-        width: linkBounds.width,
-        transform: `translateX(${offsetX}px)`,
-        opacity: 1,
-      })
-    }
-
-    updateNavIndicator()
-    window.addEventListener('resize', updateNavIndicator)
-
-    return () => window.removeEventListener('resize', updateNavIndicator)
-  }, [activeHash])
 
   return (
     <>
@@ -177,17 +191,12 @@ function App() {
           <img src={kosmosLogo} alt="KOSMOS" className="brand-logo" />
         </div>
         <nav aria-label="Main navigation">
-          <ul className="nav-links" ref={navLinksRef}>
+          <ul className="nav-links">
             {NAV_ITEMS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   className={activeHash === item.href ? 'active' : ''}
-                  ref={(element) => {
-                    if (element) {
-                      navItemRefs.current[item.href] = element
-                    }
-                  }}
                   onClick={(event) => {
                     event.preventDefault()
                     handleAnchorNavigation(item.href)
@@ -197,12 +206,6 @@ function App() {
                 </a>
               </li>
             ))}
-
-            <span
-              className="nav-indicator"
-              aria-hidden="true"
-              style={navIndicatorStyle}
-            />
           </ul>
         </nav>
       </header>

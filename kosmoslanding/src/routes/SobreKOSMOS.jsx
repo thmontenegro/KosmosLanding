@@ -14,8 +14,12 @@ export default function SobreKOSMOS() {
     }
 
     const bounds = event.currentTarget.getBoundingClientRect()
-    const pointerX = ((event.clientX - bounds.left) / bounds.width) * 100
-    const pointerY = ((event.clientY - bounds.top) / bounds.height) * 100
+    // support PointerEvent and TouchEvent
+    const clientX = event.clientX ?? (event.touches && event.touches[0] && event.touches[0].clientX)
+    const clientY = event.clientY ?? (event.touches && event.touches[0] && event.touches[0].clientY)
+    if (clientX == null || clientY == null) return
+    const pointerX = ((clientX - bounds.left) / bounds.width) * 100
+    const pointerY = ((clientY - bounds.top) / bounds.height) * 100
     const secondaryX = Math.min(100, Math.max(0, pointerX + 12))
     const secondaryY = Math.min(100, Math.max(0, pointerY + 10))
 
@@ -43,6 +47,22 @@ export default function SobreKOSMOS() {
     visualElement.style.setProperty('--glow-y', '28%')
     visualElement.style.setProperty('--glow-x-secondary', '72%')
     visualElement.style.setProperty('--glow-y-secondary', '70%')
+  }
+
+  const handleLyraTouchStart = (event) => {
+    // stop if no touch
+    if (!event.touches || !event.touches[0]) return
+    updateLyraGlowPosition(event)
+    setIsLyraGlowVisible(true)
+  }
+
+  const handleLyraTouchMove = (event) => {
+    if (!event.touches || !event.touches[0]) return
+    updateLyraGlowPosition(event)
+  }
+
+  const handleLyraTouchEnd = () => {
+    handleLyraPointerLeave()
   }
 
   return (
@@ -91,6 +111,9 @@ export default function SobreKOSMOS() {
           <div
             ref={lyraVisualRef}
             className={`sobre-lyra-visual${isLyraGlowVisible ? ' is-hovered' : ''}`}
+            onTouchStart={handleLyraTouchStart}
+            onTouchMove={handleLyraTouchMove}
+            onTouchEnd={handleLyraTouchEnd}
           >
             <img
               className="sobre-lyra-image"

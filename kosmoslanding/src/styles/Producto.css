@@ -100,9 +100,9 @@
 
 .producto-card-icon {
   display: block;
-  width: 3.75rem;
-  height: 3.75rem;
-  margin: 1.15rem 1.2rem 0;
+  width: 4.75rem;
+  height: 4.75rem;
+  margin: 1rem 1.2rem 0;
   object-fit: contain;
 }
 
@@ -136,6 +136,20 @@
   font-family: 'Space Grotesk Regular', Inter, system-ui, sans-serif;
   font-size: 0.94rem;
   line-height: 1.5;
+}
+
+/* Ajustes para alinear Control Financiero con la tarjeta de Lyra */
+.producto-grid .producto-card:nth-child(3) .producto-card-icon {
+  margin-top: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.producto-grid .producto-card:nth-child(3) h4 {
+  padding-top: 0.15rem;
+}
+
+.producto-grid .producto-card:nth-child(3) p {
+  padding-top: 0.4rem;
 }
 
 .producto-accordion-block {
@@ -311,8 +325,8 @@
   }
 
   .producto-card-icon {
-    width: 3.15rem;
-    height: 3.15rem;
+    width: 3.6rem;
+    height: 3.6rem;
     margin: 1rem 1rem 0;
   }
 

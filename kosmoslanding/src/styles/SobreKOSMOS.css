@@ -143,29 +143,29 @@
   content: '';
   position: absolute;
   border-radius: 999px;
-  filter: blur(24px);
+  filter: blur(28px);
   pointer-events: none;
   opacity: 0;
 }
 
 .sobre-lyra-visual::before {
-  width: 200px;
-  height: 200px;
+  width: 240px;
+  height: 240px;
   top: var(--glow-y);
   left: var(--glow-x);
-  transform: translate(-50%, -50%) scale(0.88);
-  background: radial-gradient(circle, rgba(92, 244, 211, 0.24) 0%, rgba(92, 244, 211, 0.1) 32%, rgba(92, 244, 211, 0) 66%);
-  transition: top 0.34s ease, left 0.34s ease, transform 0.34s ease, opacity 0.24s ease;
+  transform: translate(-50%, -50%) scale(0.92);
+  background: radial-gradient(circle, rgba(92, 244, 211, 0.36) 0%, rgba(92, 244, 211, 0.18) 32%, rgba(92, 244, 211, 0) 66%);
+  transition: top 0.34s ease, left 0.34s ease, transform 0.34s ease, opacity 0.18s ease;
 }
 
 .sobre-lyra-visual::after {
-  width: 228px;
-  height: 228px;
+  width: 276px;
+  height: 276px;
   top: var(--glow-y-secondary);
   left: var(--glow-x-secondary);
-  transform: translate(-50%, -50%) scale(0.9);
-  background: radial-gradient(circle, rgba(92, 122, 255, 0.22) 0%, rgba(92, 122, 255, 0.09) 34%, rgba(92, 122, 255, 0) 68%);
-  transition: top 0.4s ease, left 0.4s ease, transform 0.4s ease, opacity 0.24s ease;
+  transform: translate(-50%, -50%) scale(0.94);
+  background: radial-gradient(circle, rgba(92, 122, 255, 0.32) 0%, rgba(92, 122, 255, 0.14) 34%, rgba(92, 122, 255, 0) 68%);
+  transition: top 0.4s ease, left 0.4s ease, transform 0.4s ease, opacity 0.18s ease;
 }
 
 .sobre-lyra-visual.is-hovered::before,
@@ -175,7 +175,8 @@
 
 .sobre-lyra-visual.is-hovered::before,
 .sobre-lyra-visual.is-hovered::after {
-  transform: translate(-50%, -50%) scale(1);
+  transform: translate(-50%, -50%) scale(1.06);
+  filter: blur(22px);
 }
 
 .sobre-lyra-image {

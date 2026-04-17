@@ -34,7 +34,7 @@ export default function Inicio({ onNavigate }) {
                     onNavigate?.('#producto')
                   }}
                 >
-                  <span className="cta-label">Ver producto</span>
+                  <span className="cta-label">Ver Producto</span>
                 </a>
                 <a
                   href="#sobre-ia"
@@ -54,7 +54,7 @@ export default function Inicio({ onNavigate }) {
                     onNavigate?.('#precios')
                   }}
                 >
-                  <span className="cta-label">Ver precios</span>
+                  <span className="cta-label">Ver Precios</span>
                 </a>
               </div>
             </div>

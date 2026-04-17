@@ -105,12 +105,22 @@ export default function Producto() {
                   <div
                     key={item.id}
                     className={`producto-accordion-item${isOpen ? ' is-open' : ''}`}
+                    onClick={() => setOpenItem((current) => (current === item.id ? null : item.id))}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault()
+                        setOpenItem((current) => (current === item.id ? null : item.id))
+                      }
+                    }}
                   >
                     <button
                       type="button"
                       className="producto-accordion-trigger"
                       aria-expanded={isOpen}
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation()
                         setOpenItem((current) => (current === item.id ? null : item.id))
                       }}
                     >

@@ -189,6 +189,10 @@
   overflow: hidden;
 }
 
+.producto-accordion-item {
+  cursor: pointer;
+}
+
 .producto-accordion-item::before {
   content: '';
   position: absolute;

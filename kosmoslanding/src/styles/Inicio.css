@@ -162,6 +162,10 @@
   padding: 3.2rem 1.5rem 0;
   color: #000c78;
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
   font-family: 'Space Grotesk Bold', Inter, system-ui, sans-serif;
   font-size: clamp(1.34rem, 1.95vw, 1.84rem);
   line-height: 1.2;

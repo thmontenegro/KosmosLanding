@@ -10,9 +10,7 @@ function detectInitialTheme() {
     const stored = typeof window !== 'undefined' ? localStorage.getItem('site-theme') : null
     if (stored) return stored
   } catch (e) {}
-  if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    return 'dark'
-  }
+  // Default to light mode on first visit (do not auto-follow OS preference)
   return 'light'
 }
 
